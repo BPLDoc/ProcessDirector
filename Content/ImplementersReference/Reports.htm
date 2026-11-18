@@ -168,6 +168,20 @@
                 <p>The text that will be used to prompt the user.</p>
             </MadCap:dropDownBody>
         </MadCap:dropDown>
+        <h2><a name="DayBounds"></a>Day Bounds for Date Variables <a href="#DayBounds" class="anchor">#</a></h2>
+        <p>
+            <MadCap:keyword term="_DayStart;_DayEnd;Date Variable" />For Process Director v6.2.100 and higher, each variable with a <span class="ControlName">Variable Type</span> of <span class="Code">Date</span> automatically gets two read-only companion variables that cover the same calendar day:</p>
+        <ul>
+            <li><code><span class="CodeVariable">Name</span>_DayStart</code>: Midnight at the start of the day.</li>
+            <li><code><span class="CodeVariable">Name</span>_DayEnd</code>: The last instant of the day.</li>
+        </ul>
+        <p>Process Director stores a date that has no time as noon on that date. As a result, a report filter that compares a date and time field directly with a Date variable can leave out records from earlier in the day. To include the whole day, compare the field with the day bounds instead. For example, if a report has Date variables named <span class="ProcessDirectorObject">StartDate</span> and <span class="ProcessDirectorObject">EndDate</span>, the following filter returns every task that started on or between those two days, whatever its time of day:</p>
+        <p class="CodeBase">{bpProcessTaskUser.StartTime &gt;= <span class="CodeVariable">StartDate</span>_DayStart &amp;&amp; bpProcessTaskUser.StartTime &lt;= <span class="CodeVariable">EndDate</span>_DayEnd}</p>
+        <p>The day bounds use the variable's <span class="ControlName">Default Value</span>, and they are updated when a user enters a new value at the prompt. Existing filters that use the Date variable itself are not affected.</p>
+        <p class="PDNote">
+            <img src="../Resources/Images/i2.png" title="Note" alt="Note" /> The day bounds are not adjusted for time zones. A field that stores its times in UTC is compared against the UTC day.</p>
+        <p class="PDNote">
+            <img src="../Resources/Images/i2.png" title="Note" alt="Note" /> If a report already has a variable named Name_DayStart or Name_DayEnd, whether it was created on the Variables tab or in the report designer, Process Director does not add a companion variable with that name.</p>
         <h2><a name="_Toc421536246"></a><a name="Selecting"></a>Selecting Report Data <a href="#Selecting" class="anchor">#</a></h2>
         <p>The reporting component can use three different types of data to compose reports: Knowledge Views, Data Sources, and Database Views. The fields contained in all of the report data sources you choose from the options screen will be available inside the report component when you design the report.</p>
         <p>Once you have chosen the data you want to incorporate into your report, click the Update button to save your selections.</p>

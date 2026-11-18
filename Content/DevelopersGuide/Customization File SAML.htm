@@ -222,6 +222,23 @@
         </MadCap:dropDown>
         <MadCap:dropDown>
             <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><a name="SAML_ExpectedAudiences"></a><a href="#SAML_ExpectedAudiences"><img src="../Resources/Images/link.png" alt="Link" MadCap:conditions="General.Not Printed" /></a>
+                    <MadCap:keyword term="SAML_ExpectedAudiences" />SAML_ExpectedAudiences</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>For Process Director v6.2.100 and higher, this optional variable lists the audience values a SAML assertion must contain to sign in to your Process Director site. Each value is an identifier your identity provider uses for this site, such as its service provider entity ID. When this variable is set, Process Director accepts a SAML assertion only if its audience matches one of the listed values. The site's own URLs, the <a href="#SAML_Issuer">SAML_Issuer</a> value, and the metadata entity ID <code>http://www.bplogix.com/pd</code> are no longer accepted unless you include them in the list.</p>
+                <p>When this variable isn't set, which is the default, the audience check accepts the SAML_Issuer value, <code>http://www.bplogix.com/pd</code>, and the site's own URLs, as in earlier versions.</p>
+                <p>Values must match exactly, and the comparison is case-sensitive. Leading and trailing spaces, and a single trailing slash, are ignored. Blank values are ignored, so a list that contains only blank values is treated as if the variable isn't set. An assertion that contains no audience restriction is still accepted, and Process Director records this in the server log.</p>
+                <p class="Important">
+                    <img src="../Resources/Images/i.png" title="Important" alt="Important" /> Set this variable if your web server accepts requests for any host name. In that configuration, the site's own URLs are taken from the host name in the browser's request, so a SAML assertion that your identity provider issued for a different application could otherwise pass the audience check.</p>
+                <p class="PDNote">
+                    <img src="../Resources/Images/i2.png" title="Note" alt="Note" /> Before you set this variable, find every audience value your identity provider sends for this site, and include each one. An identity provider configured from Process Director's SAML metadata sends http://www.bplogix.com/pd. An identity provider configured with the SAML_Issuer value sends that value. If no listed value matches, the sign-in fails with the message "SAML assertion conditions not met", and the server log lists the audience values that were received and accepted.</p>
+                <h5>Example</h5>
+                <p class="CodeBase">public override void SetSystemVars(BPLogix.WorkflowDirector.SDK.bp <span class="CodeVariable">bp</span>)<br />{<br />&#160;&#160;&#160;&#160;<span class="CodeComment">// Accept only these SAML audience values</span><br />&#160;&#160;&#160;&#160;<span class="CodeVariable">bp</span>.Vars.SAML_ExpectedAudiences = new List&lt;string&gt; { "<span class="CodeOption">https://pd.example.com/</span>", "<span class="CodeOption">http://www.bplogix.com/pd</span>" };<br />}</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
                 <MadCap:dropDownHotspot><a name="SAML_IP_AssertionCertificate"></a><a href="#SAML_IP_AssertionCertificate"><img src="../Resources/Images/link.png" alt="Link" MadCap:conditions="General.Not Printed" /></a>
                     <MadCap:keyword term="SAML_IP_AssertionCertificate" />SAML_IP_AssertionCertificate</MadCap:dropDownHotspot>
             </MadCap:dropDownHead>

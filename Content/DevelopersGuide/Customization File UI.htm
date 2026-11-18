@@ -186,6 +186,17 @@
         </MadCap:dropDown>
         <MadCap:dropDown>
             <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><a name="fDisableFormInstanceLocking"></a><a href="#fDisableFormInstanceLocking"><img src="../Resources/Images/link.png" alt="Link" MadCap:conditions="General.Not Printed" /></a>fDisableFormInstanceLocking</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <MadCap:keyword term="fDisableFormInstanceLocking" />In Process Director v6.2.000, a new check was added to provide an alert box to warn users when they have two or more copies of the same form instance open in different windows/tabs. Its purpose is to stop a user from submitting the same form instance from two different tabs or windows, where the second submission would overwrite the changes the user saved from the first one. This variable, when set to <span class="CodeOption">true</span>, disables the warning alert box.</p>
+                <h5>Example</h5>
+                <p class="CodeBase">public override void PreSetSystemVars(BPLogix.WorkflowDirector.SDK.bp <span class="CodeVariable">bp</span>)<br />{<br /><span class="CodeComment">&#160;&#160;&#160;&#160;// Disable the warning for multiple copies of an open Form instance</span><br />&#160;&#160;&#160;&#160;<span class="CodeVariable">bp</span>.Vars.fDisableFormInstanceLocking = <span class="CodeOption">true</span>;<br />}</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
                 <MadCap:dropDownHotspot><a name="fDisableImageResize"></a><a href="#fDisableImageResize"><img src="../Resources/Images/link.png" alt="Link" MadCap:conditions="General.Not Printed" /></a>fDisableImageResize</MadCap:dropDownHotspot>
             </MadCap:dropDownHead>
             <MadCap:dropDownBody>
@@ -293,7 +304,7 @@
                 <p>This variable specifies the location of a custom JavaScript configuration file to use, in addition to the default file, and primarily enables you to customize the fonts used by and displayed in the OFD. This variable will universally effect the available controls for every form definition. </p>
                 <h5>Example</h5>
                 <p class="CodeBase">public override void PreSetSystemVars(BPLogix.WorkflowDirector.SDK.bp <span class="CodeVariable">bp</span>)<br />{<br />&#160;&#160;&#160;&#160;<span class="CodeComment">// Set a custom configuration file for the Form Editor</span><br />&#160;&#160;&#160;&#160;<span class="CodeVariable">bp</span>.Vars.FormEditorConfig = "<span class="CodeOption">/custom/cust_config.js</span>";<br />}</p>
-                <p>Notice that you need to use full client path, without using a "~", in the URL to the Configuration file.</p>
+                <p>Notice that you need to use full <MadCap:keyword term="fDisableFormInstanceLocking" />client path, without using a "~", in the URL to the Configuration file.</p>
                 <p>You must create a cust_config.js file in the Custom folder of your Process Director Installation.</p>
                 <p>For more information about how to perform customization of the OFD, please see the <a href="UI Customization.htm">UI&#160;Customization topic</a>.</p>
             </MadCap:dropDownBody>
