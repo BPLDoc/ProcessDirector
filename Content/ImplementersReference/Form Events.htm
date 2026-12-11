@@ -30,7 +30,7 @@
             <tbody>
                 <tr class="TableStyle-Simple-Body-Row1">
                     <td class="TableStyle-Simple-BodyE-Column1-Row1">Form Creation</td>
-                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Fired when a Form instance is called for display.</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Fired when a Form instance that has not been saved yet is opened for display. It does not fire when a saved Form instance is opened again. For Process Director v6.2.100 and higher, it also does not fire when the timeline's <span class="ControlName">Run [Form Creation] actions when the timeline starts</span> option has already applied those actions. See <a href="Process Timeline Options.htm"><span class="Hyperlink">Process Timeline Options</span></a>.</td>
                 </tr>
                 <tr class="TableStyle-Simple-Body-Row2">
                     <td class="TableStyle-Simple-BodyE-Column1-Row2">View State Init</td>
@@ -62,7 +62,7 @@
                 </tr>
                 <tr class="TableStyle-Simple-Body-Row1">
                     <td class="TableStyle-Simple-BodyE-Column1-Row1">Form Completed</td>
-                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Fired after the form's display has been ended (i.e., when the form closes), and just prior to the form being disposed from memory.</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Fired when the Form has been submitted and has passed validation. It runs before Process Director saves the form data, moves the process on, and closes the form.</td>
                 </tr>
                 <tr class="TableStyle-Simple-Body-Row2">
                     <td class="TableStyle-Simple-BodyE-Column1-Row2">No Event</td>
@@ -78,8 +78,8 @@
         <p>The order of operations for these different actions is:</p>
         <ul>
             <li><b>Custom scripts:</b>&#160;Scripted actions always run first on any event.</li>
-            <li><b>UI&#160;and Datasets:</b> After the custom scripts complete, the UI&#160;or Dataset actions, such as Set Form Data or Fill Dropdowns, will run.</li>
-            <li><b>Custom Tasks:</b>&#160;Custom Task run after all other actions.</li>
+            <li><b>UI&#160;and Datasets:</b> After the custom scripts complete, the UI&#160;or Dataset actions, such as Set Form Data, will run.</li>
+            <li><b>Custom Tasks:</b>&#160;Custom Task run after all other actions. The exception is Fill Dropdowns: on the Form Display event, they run after that event's Custom Tasks.</li>
         </ul>
         <p>The order in which the actions run is very important. For instance, if you want to configure the <span class="UIElement">Set Form Data </span>tab to run an action that is based on some data pulled from a Custom Task, you can't run both the Set Form Data action and the Custom Task action on the same event. The Custom Task will <span class="Emphasis">not </span>run before the Set Form Data action, only after it. In such a case, you might have to run two Custom Tasks, with the first Custom Task retrieving the data, then running the Set Form Data Custom Task second, to ensure that the operations happen in the order you desire.</p>
         <p>Additional advanced information on Form events from a scripting perspective can be found in the <a href="../DevelopersGuide/Custom Scripting.htm">Custom Scripting</a> and <a href="../DevelopersGuide/Form Class.htm#_Toc421269979">Form Class</a> documentation in the Developer's Guide.</p>

@@ -110,12 +110,12 @@
                         <tr class="TableStyle-Simple-Body-Row1">
                             <td class="TableStyle-Simple-BodyE-Column1-Row1" style="text-align: center;font-size: 16pt;"><code>*</code>
                             </td>
-                            <td class="TableStyle-Simple-BodyD-Column1-Row1">Converts the result into a valid SQL list of strings (e.g. ‘string one’, ‘string two’, ‘string three’)</td>
+                            <td class="TableStyle-Simple-BodyD-Column1-Row1">Splits the result at each comma and converts it into a valid SQL list of strings (e.g. ‘string one’, ‘string two’, ‘string three’)</td>
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row2">
                             <td class="TableStyle-Simple-BodyE-Column1-Row2" style="text-align: center;font-size: 16pt;"><code>#</code>
                             </td>
-                            <td class="TableStyle-Simple-BodyD-Column1-Row2">Ensures the result is a valid SQL number</td>
+                            <td class="TableStyle-Simple-BodyD-Column1-Row2">Ensures the result is a valid SQL number. An empty value, or a value that isn't a number, becomes <code>0</code>. For Process Director v6.2.000 and higher, a value such as <code>true</code>, <code>yes</code> or <code>on</code>, in upper or lower case, becomes <code>1</code>.</td>
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row1">
                             <td class="TableStyle-Simple-BodyE-Column1-Row1" style="text-align: center;font-size: 16pt;"><code>&amp;</code>
@@ -130,7 +130,7 @@
                         <tr class="TableStyle-Simple-Body-Row1">
                             <td class="TableStyle-Simple-BodyE-Column1-Row1" style="text-align: center;font-size: 16pt;"><code>+</code>
                             </td>
-                            <td class="TableStyle-Simple-BodyD-Column1-Row1">Ensures the result is a valid SQL Server date</td>
+                            <td class="TableStyle-Simple-BodyD-Column1-Row1">Ensures the result is a valid SQL Server date. Process Director adds the quotes, so don't put quotes around the System Variable. An empty value, or a value that isn't a date, becomes <code>NULL</code>.</td>
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row2">
                             <td class="TableStyle-Simple-BodyE-Column1-Row2" style="text-align: center;font-size: 16pt;"><code>-</code>
@@ -172,6 +172,7 @@
                         </tr>
                     </tbody>
                 </table>
+                <p>When Process Director runs the SQL Command of a Business Value, it puts the value of each System Variable into the text of the command. It doesn't pass the value to the database as a separate query parameter. A System Variable with no encode type gets no SQL encoding.</p>
                 <h3>Examples</h3>
                 <p class="CodeBase">SELECT * FROM MyTable WHERE col1 = '{$:text1}'</p>
                 <p>The $ encode will safely type the value of "text1" from:</p>
@@ -363,7 +364,7 @@
                 <p>Similarly, you can use a negative value for the modifier to subtract time from a datetime value. For example:</p>
                 <p><code>{ACTIVITY_START_DATE:<span class="CodeOption">ActivityName</span>, BUSINESS_DAYS=-10}</code>
                 </p>
-                <p>In this case, for an activity that begins on December 1, 2023, the system variable would subtract 10 business days to return a value of November 17, 2023.</p>
+                <p>In this case, for an activity that begins on December 1, 2023, the system variable would subtract 10 business days to return a value of November 17, 2023, if no business holidays fall between those dates.</p>
                 <p>The following date modifiers are available to implement this function.</p>
                 <ul>
                     <li><b>YEARS: </b>adds a specified number of years to a DateTime or TimeSpan SysVar result.</li>
@@ -372,7 +373,7 @@
                     <li><b>HOURS:</b> adds a specified number of hours to a DateTime or TimeSpan SysVar result.</li>
                     <li><b>MINUTES: </b>adds a specified number of minutes to a DateTime or TimeSpan SysVar result.</li>
                     <li><b>SECONDS:</b> adds a specified number of seconds to a DateTime or TimeSpan SysVar result.</li>
-                    <li><b>BUSINESS_DAYS:</b> adds a specified number of business days to a DateTime or TimeSpan SysVar result.</li>
+                    <li><b>BUSINESS_DAYS:</b> adds a specified number of business days to a DateTime or TimeSpan SysVar result. Business days are Monday through Friday, except the holiday dates in the <a href="../DevelopersGuide/Customization File Defaults.htm#BusinessHolidays" target="_blank"><span class="Hyperlink">BusinessHolidays</span></a> variable, which can be configured in the vars.cs file.</li>
                     <li><b>BUSINESS_HOURS: </b>adds a specified number of hours to a DateTime or TimeSpan SysVar result. By default, business hours are from 8:00am to 6:00pm, but business hours can be configured in the vars.cs file via the <a href="../DevelopersGuide/Customization File Defaults.htm#BusinessHourStart" target="_blank">BusinessHourStart</a> and <a href="../DevelopersGuide/Customization File Defaults.htm#BusinessHourStop" target="_blank">BusinessHourStop</a> variables.</li>
                     <li><b>FULLYEARS:</b>&#160;Adds the number of full, 365-day years  for a DateTime or Timestamp SysVar result.</li>
                     <li><b>FULLMONTHS:</b>&#160;Adds the number of full, 30.414-day months for a DateTime or Timestamp SysVar result.</li>
