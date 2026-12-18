@@ -160,7 +160,7 @@
 				r("implementersreference/form_online_controls_basic.htm#DropDown");
 				break;
 			case "OFDRADIO":
-				r("implementersreference/form_online_controls_basic.htm#Radio");
+				r("implementersreference/form_online_controls_input.htm#Radio");
 				break;
 			case "OFDSECTION":
 				r("implementersreference/form_online_controls_basic.htm#Section");
@@ -183,7 +183,7 @@
 				r("implementersreference/form_online_controls_input.htm#ListBox");
 				break;
 			case "OFDRADIOLIST":
-				r("implementersreference/form_online_controls_input.htm#RadioButtonList");
+				r("implementersreference/form_online_controls_basic.htm#RadioButtonList");
 				break;
 			case "OFDSLIDER":
 				r("implementersreference/form_online_controls_input.htm#Slider");
@@ -194,8 +194,11 @@
 			case "OFDUSERPICK":
 				r("implementersreference/form_online_controls_input.htm#UserPicker");
 				break;
-			case "OFGROUPPICK":
+			case "OFDGROUPPICK":
 				r("implementersreference/form_online_controls_input.htm#GroupPicker");
+				break;
+			case "OFDCOLORPICKER":
+				r("implementersreference/form_online_controls_input.htm#Color");
 				break;
 
 		//Other Input Controls
@@ -302,6 +305,12 @@
 				break;
 				case "OFDICON":
 				r("implementersreference/form_online_controls_other.htm#Icon");
+				break;
+			case "OFDFORMSTEPPER":
+				r("implementersreference/form_online_controls_other.htm#Stepper");
+				break;
+			case "OFDPATHFINDER":
+				r("implementersreference/form_online_controls_other.htm#ApproviaAI");
 				break;
 		
 		//Layout Controls

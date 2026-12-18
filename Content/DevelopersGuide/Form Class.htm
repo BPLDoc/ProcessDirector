@@ -262,6 +262,29 @@
         </MadCap:dropDown>
         <MadCap:dropDown>
             <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><a name="AddPending"></a><a href="#AddPending"><img src="../Resources/Images/link.png" alt="Link" MadCap:conditions="General.Not Printed" /></a>AddPending</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <MadCap:keyword term="AddPending" />This API adds an object to the form's "Pending" queue. The form attaches the object to the first Process that starts on it.</p>
+                <p> This is an overloaded method with the following possible declarations:</p>
+                <p><code>public bool AddPending(ContentObject <span class="CodeVariable">pObj</span>)</code>
+                </p>
+                <p>&#160;</p>
+                <p><code>public bool AddPending(ContentObject <span class="CodeVariable">pObj</span>, string <span class="CodeVariable">pGroup</span>)</code><code><![CDATA[
+]]></code><![CDATA[        ]]></p>
+                <h4>Parameters</h4>
+                <p><b>pObj:</b> The Content object to add to the pending queue.</p>
+                <p><b>pGroup:</b> The Group Name of the Object.</p>
+                <h4>Returns</h4>
+                <p><b>boolean:</b> True if the operation succeeds.</p>
+                <h4>Example</h4>
+                <p class="CodeBase"><span class="CodeComment">// Attach a document to the first Process this form starts</span>
+                    <br />var <span class="CodeVariable">oDoc </span>= Document.GetDocumentByDID(<span class="CodeVariable">bp</span>, "<span class="CodeOption">DID</span>");<br />CurrentForm.AddPending(<span class="CodeVariable">oDoc</span>);</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
                 <MadCap:dropDownHotspot><a name="ClearJavaScript"></a><a href="#AddJavaScript"><img src="../Resources/Images/link.png" alt="Link" MadCap:conditions="General.Not Printed" /></a>ClearJavaScript</MadCap:dropDownHotspot>
             </MadCap:dropDownHead>
             <MadCap:dropDownBody>
@@ -327,27 +350,6 @@
         </MadCap:dropDown>
         <MadCap:dropDown>
             <MadCap:dropDownHead>
-                <MadCap:dropDownHotspot>
-                    <MadCap:keyword term="CreateDummy" /><a name="CreateDummy"></a><a href="#CreateDummy"><img src="../Resources/Images/link.png" alt="Link" MadCap:conditions="General.Not Printed" /></a>CreateDummy</MadCap:dropDownHotspot>
-            </MadCap:dropDownHead>
-            <MadCap:dropDownBody>
-                <p>This API creates a dummy copy of an existing form, or of an Array Row, which can be filled with data attached to a Process Timeline via other APIs. This is an overloaded method with the following possible declarations:</p>
-                <p><code>public static FormControl CreateDummy(Form <span class="CodeVariable">form</span>)</code>
-                </p>
-                <p><code>public static FormControl CreateDummy(FormControl <span class="CodeVariable">fcArray</span>, int <span class="CodeVariable">row</span>)</code>
-                </p>
-                <h4>Parameters</h4>
-                <p><b>Form:</b> The Form object to reproduce.</p>
-                <p><b>fcArray:</b> An Array control.</p>
-                <p><b>row:</b> An Array row.</p>
-                <h4>Returns</h4>
-                <p>None</p>
-                <h4>Examples</h4>
-                <p class="CodeBase">Form <span class="CodeVariable">myForm </span>= CreateDummy(CurrentForm);</p>
-            </MadCap:dropDownBody>
-        </MadCap:dropDown>
-        <MadCap:dropDown>
-            <MadCap:dropDownHead>
                 <MadCap:dropDownHotspot><a name="DoValidation"></a><a href="#DoValidation"><img src="../Resources/Images/link.png" alt="Link" MadCap:conditions="General.Not Printed" /></a>DoValidation</MadCap:dropDownHotspot>
             </MadCap:dropDownHead>
             <MadCap:dropDownBody>
@@ -360,28 +362,6 @@
                 <p>None</p>
                 <h4>Example</h4>
                 <p class="CodeBase">CurrentForm.DoValidation(<span class="CodeOption">false</span>, <span class="CodeOption">false</span>);</p>
-            </MadCap:dropDownBody>
-        </MadCap:dropDown>
-        <MadCap:dropDown>
-            <MadCap:dropDownHead>
-                <MadCap:dropDownHotspot>
-                    <MadCap:keyword term="FindControlInForms" /><a name="FindControlInForms"></a><a href="#FindControlInForms"><img src="../Resources/Images/link.png" alt="Link" MadCap:conditions="General.Not Printed" /></a>FindControlInForms (Static Method)</MadCap:dropDownHotspot>
-            </MadCap:dropDownHead>
-            <MadCap:dropDownBody>
-                <p>This API searches through each field of a given name containing a given value and returns a list of each form control that matches the query. This is an overloaded method with the following possible declarations:</p>
-                <p><code>public static List&lt;FormControl&gt; FindControlInForms(bp <span class="CodeVariable">BP</span>, string <span class="CodeVariable">FCName</span>,<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;string <span class="CodeVariable">Value</span>)</code>
-                </p>
-                <p><code>public static List&lt;FormControl&gt; FindControlInForms(bp <span class="CodeVariable">BP</span>, string <span class="CodeVariable">FCName</span>, <br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;string <span class="CodeVariable">FORMID</span>, <br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;string <span class="CodeVariable">Value</span>)</code>
-                </p>
-                <h4>Parameters</h4>
-                <p><b>BP:</b> The BP&#160;Object.</p>
-                <p><b>FCName:</b> The name of the form controls that will be returned.</p>
-                <p><b>FORMID (Optional):</b> The FORMID of the form definition that contains the controls.</p>
-                <p><b>Value:</b> The value of the form controls that will be returned.</p>
-                <h4>Returns</h4>
-                <p><b>List:</b> A list object containing the form controls.</p>
-                <h4>Example</h4>
-                <p class="CodeBase">List <span class="CodeVariable">myList </span>= FindControlInForms(<span class="CodeVariable">bp</span>, "<span class="CodeOption">ControlName</span>", "<span class="CodeOption">ControlValue</span>");</p>
             </MadCap:dropDownBody>
         </MadCap:dropDown>
         <MadCap:dropDown>
@@ -445,24 +425,6 @@
                 <p><b>FormControl:</b> The form control instance.</p>
                 <h4>Examples</h4>
                 <p class="CodeBase">var <span class="CodeVariable">cPicker </span>= CurrentForm.FormControl("<span class="CodeOption">CodeComment</span>").Value; <br /><span class="CodeComment">// If "ControlsPick" is a ControlPicker on the Form<br />// set the form control's text to "Add Another"</span><br />CurrentForm.FormControlByID(<span class="CodeVariable">cPicker</span>).Text = "<span class="CodeOption">Add Another</span>";<br /><br />var <span class="CodeVariable">cPick2 </span>= CurrentForm.FormControl("<span class="CodeOption">CodeComment2</span>").Value;<br /><span class="CodeComment">// Increment the control's value by 1</span><br />CurrentForm.FormControlByID(<span class="CodeVariable">cPick2</span>).<span class="CodeOption">Number += 1</span>;<br /><span class="CodeComment">// Disable the whole column of the control</span><br />CurrentForm.FormControlByID(<span class="CodeVariable">cPick2</span>).Display.Enabled = false;</p>
-            </MadCap:dropDownBody>
-        </MadCap:dropDown>
-        <MadCap:dropDown>
-            <MadCap:dropDownHead>
-                <MadCap:dropDownHotspot><a name="FormNavigate"></a><a href="#FormControlByID"><img src="../Resources/Images/link.png" alt="Link" MadCap:conditions="General.Not Printed" /></a>FormNavigate</MadCap:dropDownHotspot>
-            </MadCap:dropDownHead>
-            <MadCap:dropDownBody>
-                <p>
-                    <MadCap:keyword term="FormControlByID" />This API is an <b>override</b> for the base FormNavigate method, and enables you to create a custom Form Navigate method.</p>
-                <p><code>public virtual void FormNavigate(BPLogix.WorkflowDirector.SDK.bp bp, string <span class="CodeVariable">URL</span>)</code>
-                </p>
-                <h4>Parameters</h4>
-                <p><b>bp:</b> The Process Director SDK handle.</p>
-                <p><b>URL:</b> The string value containing the URL to which to navigate.</p>
-                <h4>Returns</h4>
-                <p>None.</p>
-                <h4>Examples</h4>
-                <p class="CodeBase">public virtual void FormNavigate(BPLogix.WorkflowDirector.SDK.bp <span class="CodeVariable">bp</span>, string <span class="CodeVariable">URL</span>)<br />{<br />&#160;&#160;&#160;&#160;<span class="CodeComment">// Your custom page navigation code here.</span><br />}</p>
             </MadCap:dropDownBody>
         </MadCap:dropDown>
         <MadCap:dropDown>
@@ -593,22 +555,6 @@
                     <MadCap:keyword term="RecalcFormInstanceName" />This API will force the Form engine to recalculate the form instance name. This should be used, for example, if you change a form field value that is used in the instance name programmatically.</p>
                 <h4>Example</h4>
                 <p class="CodeBase">CurrentForm.RecalcFormInstanceName();</p>
-            </MadCap:dropDownBody>
-        </MadCap:dropDown>
-        <MadCap:dropDown>
-            <MadCap:dropDownHead>
-                <MadCap:dropDownHotspot><a name="RowCount"></a><a href="#RowCount"><img src="../Resources/Images/link.png" alt="Link" MadCap:conditions="General.Not Printed" /></a>RowCount</MadCap:dropDownHotspot>
-            </MadCap:dropDownHead>
-            <MadCap:dropDownBody>
-                <p>
-                    <MadCap:keyword term="RowCount" />This API returns the number of rows in an array. The API call will <i>only</i> work on an array control.</p>
-                <h4>Parameters</h4>
-                <p>None</p>
-                <h4>Returns</h4>
-                <p>The number of rows in the array.</p>
-                <h4>Examples</h4>
-                <p class="CodeBase"><span class="CodeComment">// Save the number of rows in the array named 'MyArray' </span>
-                    <br />int <span class="CodeVariable">rows </span>= CurrentForm.FormControl("<span class="CodeOption">MyArray</span>").RowCount();</p>
             </MadCap:dropDownBody>
         </MadCap:dropDown>
         <MadCap:dropDown>

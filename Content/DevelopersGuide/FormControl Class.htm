@@ -397,6 +397,27 @@
         </MadCap:dropDown>
         <MadCap:dropDown>
             <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>
+                    <MadCap:keyword term="CreateDummy" /><a name="CreateDummy"></a><a href="#CreateDummy"><img src="../Resources/Images/link.png" alt="Link" MadCap:conditions="General.Not Printed" /></a>CreateDummy (Static Method)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This API creates a dummy copy of an existing form, or of an Array Row, which can be filled with data attached to a Process Timeline via other APIs. This is an overloaded method with the following possible declarations:</p>
+                <p><code>public static FormControl CreateDummy(Form <span class="CodeVariable">form</span>)</code>
+                </p>
+                <p><code>public static FormControl CreateDummy(FormControl <span class="CodeVariable">fcArray</span>, int <span class="CodeVariable">row</span>)</code>
+                </p>
+                <h4>Parameters</h4>
+                <p><b>form:</b> The Form object to reproduce.</p>
+                <p><b>fcArray:</b> An Array control.</p>
+                <p><b>row:</b> An Array row.</p>
+                <h4>Returns</h4>
+                <p><b>FormControl:</b> The dummy form control.</p>
+                <h4>Examples</h4>
+                <p class="CodeBase">FormControl <span class="CodeVariable">myDummy </span>= FormControl.CreateDummy(CurrentForm);</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
                 <MadCap:dropDownHotspot><a name="FillDropDown"></a><a href="#FillDropDown"><img src="../Resources/Images/link.png" alt="Link" MadCap:conditions="General.Not Printed" /></a>FillDropDown</MadCap:dropDownHotspot>
             </MadCap:dropDownHead>
             <MadCap:dropDownBody>
@@ -432,6 +453,28 @@
         </MadCap:dropDown>
         <MadCap:dropDown>
             <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>
+                    <MadCap:keyword term="FindControlInForms" /><a name="FindControlInForms"></a><a href="#FindControlInForms"><img src="../Resources/Images/link.png" alt="Link" MadCap:conditions="General.Not Printed" /></a>FindControlInForms (Static Method)</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This API searches through each field of a given name containing a given value and returns a list of each form control that matches the query. This is an overloaded method with the following possible declarations:</p>
+                <p><code>public static List&lt;FormControl&gt; FindControlInForms(bp <span class="CodeVariable">BP</span>, string <span class="CodeVariable">FCName</span>,<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;string <span class="CodeVariable">Value</span>)</code>
+                </p>
+                <p><code>public static List&lt;FormControl&gt; FindControlInForms(bp <span class="CodeVariable">BP</span>, string <span class="CodeVariable">FCName</span>, <br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;string <span class="CodeVariable">FORMID</span>, <br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;string <span class="CodeVariable">Value</span>)</code>
+                </p>
+                <h4>Parameters</h4>
+                <p><b>BP:</b> The BP&#160;Object.</p>
+                <p><b>FCName:</b> The name of the form controls that will be returned.</p>
+                <p><b>FORMID (Optional):</b> The FORMID of the form definition that contains the controls.</p>
+                <p><b>Value:</b> The value of the form controls that will be returned.</p>
+                <h4>Returns</h4>
+                <p><b>List:</b> A list object containing the form controls.</p>
+                <h4>Example</h4>
+                <p class="CodeBase">List&lt;FormControl&gt; <span class="CodeVariable">myList </span>= FormControl.FindControlInForms(<span class="CodeVariable">bp</span>, "<span class="CodeOption">ControlName</span>", "<span class="CodeOption">ControlValue</span>");</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
                 <MadCap:dropDownHotspot><a name="RemoveRow"></a><a href="#RemoveRow"><img src="../Resources/Images/link.png" alt="Link" MadCap:conditions="General.Not Printed" /></a>RemoveRow</MadCap:dropDownHotspot>
             </MadCap:dropDownHead>
             <MadCap:dropDownBody>
@@ -444,6 +487,22 @@
                 <h4>Examples</h4>
                 <p class="CodeBase"><span class="CodeComment">// This will remove the first row in "Array1"</span>
                     <br />CurrentForm.FormControl("<span class="CodeOption">Array1</span>").RemoveRow(<span class="CodeOption">1</span>);<br /><br /><span class="CodeComment">// This will remove the last row in "Array1"</span><br />CurrentForm.FormControl("<span class="CodeOption">Array1</span>").RemoveRow();</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot><a name="RowCount"></a><a href="#RowCount"><img src="../Resources/Images/link.png" alt="Link" MadCap:conditions="General.Not Printed" /></a>RowCount</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>
+                    <MadCap:keyword term="RowCount" />This API returns the number of rows in an array. The API call will <i>only</i> work on an array control.</p>
+                <h4>Parameters</h4>
+                <p>None</p>
+                <h4>Returns</h4>
+                <p>The number of rows in the array.</p>
+                <h4>Examples</h4>
+                <p class="CodeBase"><span class="CodeComment">// Save the number of rows in the array named 'MyArray' </span>
+                    <br />int <span class="CodeVariable">rows </span>= CurrentForm.FormControl("<span class="CodeOption">MyArray</span>").RowCount();</p>
             </MadCap:dropDownBody>
         </MadCap:dropDown>
         <MadCap:dropDown>
