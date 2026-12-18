@@ -153,13 +153,13 @@
             </MadCap:dropDownHead>
             <MadCap:dropDownBody>
                 <p>
-                    <MadCap:keyword term="GetPropertyDateTime" />This API will return the specified property of a Case object, if the property is a DateTime value. If the property is a string or a number, the API will return null.</p>
+                    <MadCap:keyword term="GetPropertyDateTime" />This API will return the specified property of a Case object, if the property is a DateTime value. If the property isn't a DateTime value, the API tries to convert the property's text to a date.</p>
                 <h4>Parameters</h4>
                 <p><b>pPropName:</b> The string name of the property to return.</p>
                 <h4>Returns</h4>
-                <p><b>object:</b> A DateTime object containing the case property value.</p>
+                <p><b>DateTime:</b> The case property value.</p>
                 <h4>Example</h4>
-                <p class="CodeBase">var <span class="CodeVariable">myCase </span>= Case.GetCaseByCASEINSTID(<span class="CodeVariable">bp</span>, "<span class="CodeOption">CASEINSTID</span>");<br />string <span class="CodeVariable">myVal </span>= <span class="CodeVariable">myCase</span>.GetPropertyDateTime("<span class="CodeOption">PropertyName</span>");<br /></p>
+                <p class="CodeBase">var <span class="CodeVariable">myCase </span>= Case.GetCaseByCASEINSTID(<span class="CodeVariable">bp</span>, "<span class="CodeOption">CASEINSTID</span>");<br />DateTime <span class="CodeVariable">myVal </span>= <span class="CodeVariable">myCase</span>.GetPropertyDateTime("<span class="CodeOption">PropertyName</span>");<br /></p>
             </MadCap:dropDownBody>
         </MadCap:dropDown>
         <MadCap:dropDown>
@@ -185,11 +185,13 @@
                 <p>
                     <MadCap:keyword term="SetPropertyText" />This API will set the specified property of a Case object. If the case property is a numeric or DateTime value, Process Director will cast the string to the correct data type.</p>
                 <h4>Parameters</h4>
-                <p><b>pPropName:</b> The string name of the property to return.</p>
+                <p><b>pPropName:</b> The string name of the property to set.</p>
+                <p><b>pText:</b> The string value to set.</p>
+                <p><b>pDisplayString:</b> (optional) The display text to store with the value.</p>
                 <h4>Returns</h4>
                 <p>None</p>
                 <h4>Example</h4>
-                <p class="CodeBase">var <span class="CodeVariable">myCase </span>= Case.GetCaseByCASEINSTID(<span class="CodeVariable">bp</span>, "<span class="CodeOption">CASEINSTID</span>");<br />string <span class="CodeVariable">myVal </span>= "Value";<br /><span class="CodeVariable">myCase</span>.SetPropertyText("<span class="CodeOption">PropertyName</span>") = <span class="CodeVariable">myVal</span>;<br /></p>
+                <p class="CodeBase">var <span class="CodeVariable">myCase </span>= Case.GetCaseByCASEINSTID(<span class="CodeVariable">bp</span>, "<span class="CodeOption">CASEINSTID</span>");<br />string <span class="CodeVariable">myVal </span>= "Value";<br /><span class="CodeVariable">myCase</span>.SetPropertyText("<span class="CodeOption">PropertyName</span>", <span class="CodeVariable">myVal</span>);<br /></p>
             </MadCap:dropDownBody>
         </MadCap:dropDown>
         <MadCap:dropDown>
@@ -200,11 +202,12 @@
                 <p>
                     <MadCap:keyword term="SetPropertyNumber" />This API will set the specified property of a Case object, if the case property is a numeric value. Otherwise, the value will be set to null.</p>
                 <h4>Parameters</h4>
-                <p><b>pPropName:</b> The string name of the property to return.</p>
+                <p><b>pPropName:</b> The string name of the property to set.</p>
+                <p><b>pNumber:</b> The decimal value to set.</p>
                 <h4>Returns</h4>
                 <p>None</p>
                 <h4>Example</h4>
-                <p class="CodeBase">var <span class="CodeVariable">myCase </span>= Case.GetCaseByCASEINSTID(<span class="CodeVariable">bp</span>, "<span class="CodeOption">CASEINSTID</span>");<br />int <span class="CodeVariable">myVal </span>= <span class="CodeOption">1</span>;<br /><span class="CodeVariable">myCase</span>.SetPropertyNumber("<span class="CodeOption">PropertyName</span>") = <span class="CodeVariable">myVal</span>;<br /></p>
+                <p class="CodeBase">var <span class="CodeVariable">myCase </span>= Case.GetCaseByCASEINSTID(<span class="CodeVariable">bp</span>, "<span class="CodeOption">CASEINSTID</span>");<br />int <span class="CodeVariable">myVal </span>= <span class="CodeOption">1</span>;<br /><span class="CodeVariable">myCase</span>.SetPropertyNumber("<span class="CodeOption">PropertyName</span>", <span class="CodeVariable">myVal</span>);<br /></p>
             </MadCap:dropDownBody>
         </MadCap:dropDown>
         <MadCap:dropDown>
@@ -215,11 +218,12 @@
                 <p>
                     <MadCap:keyword term="SetPropertyDateTime" />This API will set the specified property of a Case object, if the case property is a DateTime value. Otherwise, the value will be set to null.</p>
                 <h4>Parameters</h4>
-                <p><b>pPropName:</b> The string name of the property to return.</p>
+                <p><b>pPropName:</b> The string name of the property to set.</p>
+                <p><b>pTime:</b> The DateTime value to set.</p>
                 <h4>Returns</h4>
                 <p>None</p>
                 <h4>Example</h4>
-                <p class="CodeBase">var <span class="CodeVariable">myCase </span>= Case.GetCaseByCASEINSTID(<span class="CodeVariable">bp</span>, "<span class="CodeOption">CASEINSTID</span>");<br />datetime <span class="CodeVariable">myDate </span>= new DateTime(<span class="CodeOption">2023</span>, <span class="CodeOption">1</span>, <span class="CodeOption">18</span>);<br /><span class="CodeVariable">myCase</span>.SetPropertyDateTime("<span class="CodeOption">PropertyName</span>") = <span class="CodeVariable">myDate</span>;<br /></p>
+                <p class="CodeBase">var <span class="CodeVariable">myCase </span>= Case.GetCaseByCASEINSTID(<span class="CodeVariable">bp</span>, "<span class="CodeOption">CASEINSTID</span>");<br />DateTime <span class="CodeVariable">myDate </span>= new DateTime(<span class="CodeOption">2023</span>, <span class="CodeOption">1</span>, <span class="CodeOption">18</span>);<br /><span class="CodeVariable">myCase</span>.SetPropertyDateTime("<span class="CodeOption">PropertyName</span>", <span class="CodeVariable">myDate</span>);<br /></p>
             </MadCap:dropDownBody>
         </MadCap:dropDown>
     </body>

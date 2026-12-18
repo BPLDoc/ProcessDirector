@@ -12,13 +12,14 @@
             <img src="../Resources/Images/ImplementersReference/FormControls.png" />
         </p>
         <p> Properties can be configured for these form controls (fields) by clicking on the <span class="UIElement">Edit</span> link, which will open the<span class="ControlName"> Form Field Properties</span> dialog box for the field.</p>
+        <p>The list shows each control's <span class="ControlName">Control Name</span> and <span class="ControlName">Control Type</span>. You can sort and filter the list by either column. The icons in the <span class="ControlName">Properties</span> column show which settings the field uses, such as whether it's enabled, visible, required or styled, or set as an event field or a synchronized field. Hover over an icon to see the setting.</p>
         <h3><a name="FormFieldProperties"></a>Form Field Properties <a href="#FormFieldProperties" class="anchor">#</a></h3>
         <p>For Process Director v6.0 and higher, the Form field properties can also be configured in the <span class="ProcessDirectorObject">Design Console</span>, a persistent <span class="ControlName">Properties </span>pane that appears on the <span class="UIElement">Edit </span>tab, when the Online Form Designer is displayed. The Field properties can thus be configured on both the <span class="UIElement">Edit </span>tab, as well as the <span class="UIElement">Form Controls</span> tab of the Form definition. In the Online Form Designer, the Form field properties will appear on the <span class="UIElement">Field Properties</span> tab of the designer's persistent <span class="ControlName">Properties </span>pane, as shown below. This feature enables you to set the properties without having to navigate to the <span class="UIElement">Form Controls</span> tab, simplifying the process of fully configuring a control's properties. This feature doesn't necessarily replace the properties accessible from the <span class="UIElement">Form Controls </span>tab, but does give you an additional method for accessing the same properties from within the Form designer.</p>
         <p>
             <img src="../Resources/Images/ImplementersReference/PropertiesPane.png" />
         </p>
         <p>For all versions of Process Director prior to v6.0, Form field properties must be configured on the<span class="UIElement"> Form Controls</span> tab of the Form definition.</p>
-        <p>On the <span class="UIElement">Form Controls</span> tab, the<span class="ControlName"> Form Field Properties</span> dialog box for each form control can be opened by clicking the <span class="UIElement">Edit </span>link for each control. The dialog box enables you to configure the properties of each form field. You can configure the form field’s tooltip, its friendly name, the minimum and maximum values it can hold, as well as under what conditions the form field will be enabled, viewable, or required.  You can also configure the form field’s default value, data type, and attribute to which it links. Different form field types may have some subset of the properties below, as not all field types have the full set of properties. In general, however, the full set of form field properties are listed below.</p>
+        <p>On the <span class="UIElement">Form Controls</span> tab, the<span class="ControlName"> Form Field Properties</span> dialog box for each form control can be opened by clicking the <span class="UIElement">Edit </span>link for each control. The dialog box enables you to configure the properties of each form field. You can configure the form field’s tooltip, its friendly name, the minimum and maximum values it can hold, as well as under what conditions the form field will be enabled, viewable, or required.  You can also configure the form field’s default value, data type, and attribute to which it links. Not every control shows every property. The dialog box shows only the properties that apply to the type of control you're editing. For example, a Color Picker control has no <span class="ControlName">Data Type</span> property, and the <span class="ControlName">Link to DropDown Object</span> property appears only for list controls, such as Dropdown, List Box, Radio Button List and Slider controls. Some properties also depend on other settings, such as the data type you choose. The properties below are listed in the order they appear in the dialog box. Where a property appears only in some cases, its description says so.</p>
         <p>
             <img src="../Resources/Images/ImplementersReference/FormFieldProperties.png" />
         </p>
@@ -52,6 +53,7 @@
                 <p><code>~BXZf07ESalia7ugE3jkCyKelhidmimeL09Dpex1403sTmI=</code>
                 </p>
                 <p>When a Field is encrypted, displaying the Form instance will show the unencrypted value, so, in the example above, the Form field will display "cat" as its value when the Form is viewed. On the other hand, encryption will affect your ability to search on the value "cat" in a Knowledge View. Because Knowledge Views search at the database level, and the field value is stored in an encrypted format, a Knowledge View filter that looks for the value "cat" in an encrypted Form field will not return the correct result, because the encrypted value will neither contain nor equal the filter term "cat". So, <b>setting a Form field value as encrypted will largely eliminate your ability to return the desired value when using the encrypted field in a Knowledge View filter.</b></p>
+                <p>The <span class="ControlName">Encrypt</span> property appears only if your Process Director license includes the Compliance feature.</p>
             </MadCap:dropDownBody>
         </MadCap:dropDown>
         <MadCap:dropDown>
@@ -72,21 +74,13 @@
         </MadCap:dropDown>
         <MadCap:dropDown>
             <MadCap:dropDownHead>
-                <MadCap:dropDownHotspot>Link to Dropdown Object</MadCap:dropDownHotspot>
-            </MadCap:dropDownHead>
-            <MadCap:dropDownBody>
-                <p>This enables you to fill a Dropdown field with the content from a <a href="Dropdown List Content Objects.htm">Dropdown Object</a>. You can link multiple dropdowns to Dropdown Objects, which allows you to reuse Dropdown Objects in multiple forms.</p>
-            </MadCap:dropDownBody>
-        </MadCap:dropDown>
-        <MadCap:dropDown>
-            <MadCap:dropDownHead>
                 <MadCap:dropDownHotspot>Data Type</MadCap:dropDownHotspot>
             </MadCap:dropDownHead>
             <MadCap:dropDownBody>
                 <p>
                     <img src="../Resources/Images/ImplementersReference/eForms_23.jpg" style="visibility: visible;mso-wrap-style: square;" />
                 </p>
-                <p>Setting the data type will enforce that the form field accepts data formatted as the appropriate type. The Data Type can be any of the following:</p>
+                <p>Setting the data type will enforce that the form field accepts data formatted as the appropriate type. The <span class="ControlName">Data Type</span> property doesn't appear for some controls, such as checkboxes, dropdowns and pickers. The Data Type can be any of the following:</p>
                 <ul style="list-style-type: disc;margin-left: 36pt;">
                     <li><b>Text:</b> this option allows for arbitrary text to be entered into the form field</li>
                 </ul>
@@ -134,8 +128,15 @@
                     <li>Examples: “12345”, “12345-6789”, “123456789”</li>
                 </ul>
                 <ul style="list-style-type: disc;margin-left: 36pt;">
+                    <li><b>Password:</b> This option checks the strength of the value entered, using the password strength settings, and returns an error if it isn't strong enough. It's available only for Text Box controls.</li>
+                    <li><b>URL:</b> This option ensures that the field contains a web address that starts with <code>http://</code>, <code>https://</code> or <code>ftp://</code>, e.g., <code>https://www.bplogix.com</code>.</li>
                     <li><b>Regular Expression:</b> This option enables you to set a format for data entry for the field, e.g., a Canadian Postal Code format like "M5W 1E6".</li>
-                    <li style="list-style-type: disc;font-weight: normal;"><b>Concealed Text:</b> Introduced in Process Director v5.12, this field type replaces the "Password" data type, and will hide the text in the field. Additionally, the behavior of the "Password" data type was changed to check the password strength according to the system settings and return an error if the password strength of the entered value isn't strong enough. This change will automatically convert all form fields that were previously configured as a Password data type to Concealed Text. Fields set to this type will display values with a set number of asterisks (****) when displayed in a Knowledge View, in a disabled form field, etc.</li>
+                    <li style="list-style-type: disc;font-weight: normal;"><b>Concealed Text:</b> Introduced in Process Director v5.12, this data type hides the text in the field. It works the way the Password data type worked before v5.12, and all fields that were set to Password at that time were converted to Concealed Text. It's available only for Text Box controls. Fields set to this type will display values with a set number of asterisks (****) when displayed in a Knowledge View, in a disabled form field, etc.</li>
+                </ul>
+                <p>Two more settings appear below the <span class="ControlName">Data Type</span>, depending on the data type you choose:</p>
+                <ul>
+                    <li><b>Locale:</b> For the Number, Currency and Integer Only data types, when locales are configured. It sets the locale used for the number's format: the system locale, the user's locale, or one of the configured locales.</li>
+                    <li><b>Expression:</b> For the Regular Expression data type. Enter the regular expression that the field's value must match.</li>
                 </ul>
                 <h4>Changing Data Types</h4>
                 <p>Occasionally, it may be necessary to change the data type of a Form Field. For instance, one common mistake implementers make is setting the data type of a field like a Zip Code to "Number", because the field contains only digits. The natural assumption implementers make is that, since the field contains only digits, it must be a number field. This is generally incorrect, since the best practice is that if you aren't going to do math on a field value it isn't a number. Moreover, treating fields like Zip Codes as numbers will cause them to sort differently (in numerical order) than they would sort if they were text (alphabetical order). </p>
@@ -156,7 +157,7 @@
                     <li>Click the <span class="UIElement">Edit </span>link to open the field properties dialog box for the field you'd like to change.</li>
                     <li>Change the data type of the field to the desired data type and click the <span class="UIElement">OK </span>button to close the field properties dialog box.</li>
                     <li>Click the Form definition's <span class="UIElement">Update </span>button to save the change to the Form Definition.</li>
-                    <li>In the <span class="ControlName">Commands </span>column of the <span class="UIElement">Form Properties</span> tab, click the <span class="UIElement">Update Old Instances</span> link. A confirmation dialog box will appear.</li>
+                    <li>In the <span class="ControlName">Commands </span>column of the <span class="UIElement">Form Controls</span> tab, click the <span class="UIElement">Update Old Instances</span> link for the field. A confirmation dialog box will appear.</li>
                 </ol>
                 <p>
                     <img src="../Resources/Images/Capture52.png" />
@@ -164,10 +165,11 @@
                 <ol MadCap:continue="true">
                     <li>Click the <span class="UIElement">OK </span>button to confirm the change, close the dialog box, and update all previous Form Instances to the new data type for the field.</li>
                 </ol>
+                <p><span class="UIElement">Update Old Instances</span> also adds the field to any older Form instances that don't have it. Those instances get the value you type in the <span class="ControlName">Default value for updating Old Instances</span> box at the top of the tab, which also appears only in Debug mode. The link appears only for basic data controls, such as text boxes, dropdowns, checkboxes, date and time controls, and user and group pickers. It doesn't appear for columns in an array.</p>
                 <p class="PDNote">
                     <img src="../Resources/Images/i2.png" alt="Note" /> An additional debugging option exists to convert existing form data from a text field into a number or date field, as appropriate. This is available in the troubleshooting tab in the IT Admin while in "debug mode" and is called "Update All Form Data to match Controls". This will fix an issue that arises when trying to generate SQL&#160;Views that include text fields that stored integer or date data. Earlier version of Process Director stored this data as a string. This option will transfer the data from a string field in the database into the appropriate number or date fields. This doesn't affect the usual operation of Process Director, and is relevant only when trying to include these fields in a SQL View.</p>
                 <p class="PDNote">
-                    <img src="../Resources/Images/i2.png" alt="Note" /> For v5.32 and higher, an additional debugging option, which will appear next to form fields that are setting meta data attributes, will cause the system to update the category and attribute data on all old form instances using the form data on the instance.</p>
+                    <img src="../Resources/Images/i2.png" alt="Note" /> For v5.32 and higher, an additional debugging option, <span class="UIElement">Set Meta Data Attributes</span>, which will appear next to form fields that are setting meta data attributes, will cause the system to update the category and attribute data on all old form instances using the form data on the instance.</p>
             </MadCap:dropDownBody>
         </MadCap:dropDown>
         <MadCap:dropDown>
@@ -180,6 +182,7 @@
                     <li>For numeric fields, setting these properties will limit data entry to the <b>values</b> that fall within the numeric range specified in the <span class="ControlName">Min</span>/<span class="ControlName">Max </span>properties, e.g., a <span class="ControlName">Max </span>value of 10 will only allow a numeric value smaller than or equal to 10 to be entered.</li>
                     <li> For text fields, the <b>length</b> of the text data will be limited to the values specified in the <span class="ControlName">Min</span>/<span class="ControlName">Max </span>properties, e.g., a <span class="ControlName">Max </span>value 10 will only allow users to enter a text string that is 10 characters long or less.</li>
                 </ol>
+                <p>The <span class="ControlName">Min</span> and <span class="ControlName">Max</span> properties don't appear for the SSN, ZIP Code, Date, Date/Time, Time and Phone Number data types.</p>
             </MadCap:dropDownBody>
         </MadCap:dropDown>
         <MadCap:dropDown>
@@ -191,6 +194,15 @@
                     <img src="../Resources/Images/ImplementersReference/eForms_24.jpg" style="visibility: visible;mso-wrap-style: square;" />
                 </p>
                 <p>You can specify the default value of a form field. The Default Value dropdown allows you to select from a list of common default values, like Timeline Instance Names or the results of Business Rules. You can also specify the default be set to a custom value or result from a System Variable.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Link to DropDown Object</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This enables you to fill a Dropdown field with the content from a <a href="Dropdown List Content Objects.htm">Dropdown Object</a>. You can link multiple dropdowns to Dropdown Objects, which allows you to reuse Dropdown Objects in multiple forms.</p>
+                <p>This property appears only for list controls, such as Dropdown, List Box, Radio Button List and Slider controls.</p>
             </MadCap:dropDownBody>
         </MadCap:dropDown>
         <MadCap:dropDown>
@@ -219,6 +231,7 @@
             </MadCap:dropDownHead>
             <MadCap:dropDownBody>
                 <p>This option gives you the ability to Enable or Disable a form control including the sections and collapsible sections. You may also Enable or Disable based on a condition using the <span class="ProcessDirectorObject">Condition Builder</span>.</p>
+                <p>When you choose <span class="UIElement">Field is Enabled When ...</span> or <span class="UIElement">Field is Disabled When ...</span>, a checkbox appears that sets what happens when the condition isn't met: <span class="ControlName">Otherwise Disabled</span> or <span class="ControlName">Otherwise Enabled</span>.</p>
             </MadCap:dropDownBody>
         </MadCap:dropDown>
         <MadCap:dropDown>
@@ -227,6 +240,7 @@
             </MadCap:dropDownHead>
             <MadCap:dropDownBody>
                 <p>This option gives you the ability to Show or Hide a form control including the sections and collapsible sections. You may also Show or Hide based on a condition using the <span class="ProcessDirectorObject">Condition Builder</span>.</p>
+                <p>When you choose <span class="UIElement">Field is Visible When ...</span> or <span class="UIElement">Field is Hidden When ...</span>, a checkbox appears that sets what happens when the condition isn't met: <span class="ControlName">Otherwise Hidden</span> or <span class="ControlName">Otherwise Visible</span>.</p>
             </MadCap:dropDownBody>
         </MadCap:dropDown>
         <p>When configuring a field to be disabled or hidden, it's important to remember that in Process Director, enabling and visibility settings are inherited automatically. In other words, if a container control, like a <span class="NamedControl">Section</span>, is disabled, all controls inside that <span class="NamedControl">Section</span> will also be disabled. But, if you explicitly set the enabled setting of a child control differently than the setting on the parent container, <b>the setting at the lowest level wins</b>. So, if the <span class="NamedControl">Section</span> is disabled, but a control inside the <span class="NamedControl">Section </span>is enabled, the control will be enabled.</p>
@@ -237,9 +251,17 @@
             </MadCap:dropDownHead>
             <MadCap:dropDownBody>
                 <p>This option gives you the ability to set the form control as required or not required including the sections and collapsible sections. </p>
-                <p>You may also set the form control as required or not required based on a condition using the <span class="ProcessDirectorObject">Condition Builder</span>.</p>
+                <p>You may also set the form control as required or not required based on a condition using the <span class="ProcessDirectorObject">Condition Builder</span>. When you choose <span class="UIElement">Field is Required When ...</span> or <span class="UIElement">Field is Not Required When ...</span>, a checkbox appears that sets what happens when the condition isn't met: <span class="ControlName">Otherwise Not Required</span> or <span class="ControlName">Otherwise Required</span>.</p>
                 <p class="PDNote">
                     <img src="../Resources/Images/i2.png" alt="Note" /> Validation and required fields work together in an important way, because Process Director will only validate a field if it contains a value. Process Director will <b>not</b> validate a blank field,  even a field that you want specifically formatted using a Regular Expression. Setting a field as required tells Process Director that the field must contain a value, and will impose validation on a blank field. <i>The fact that you specify a data type or regular expression for a field doesn't indicate to Process Director that the field must contain a value.</i> So, if you want to ensure that Process Director validates a field, even if it's blank, then the field must be a required field.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Set Style Options</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>This option gives you the ability to change the look of a form control when a condition is met. Choose <span class="UIElement">Set Style When ...</span>, set the condition using the <span class="ProcessDirectorObject">Condition Builder</span>, then choose or type the style to apply.</p>
             </MadCap:dropDownBody>
         </MadCap:dropDown>
         <h2><a name="Deleting"></a>Deleting Controls and Form Fields <a href="#Deleting" class="anchor">#</a></h2>
@@ -257,6 +279,7 @@
         </p>
         <p>You have two option links for handling this orphaned Form data: <span class="UIElement">Delete </span>or <span class="UIElement">Remap</span>. </p>
         <p>If you click the <span class="UIElement">Delete </span>option, Process Director will first display a warning dialog box that requires you to click <span class="UIElement">OK </span>to confirm that you wish to delete the field, or <span class="UIElement">Cancel </span>to cancel the action. If you click the <span class="UIElement">OK </span>button, Process Director will completely erase the field and all of its stored data for all Form instances. <b style="font-style: italic;">This action cannot be undone,</b> and the Form field data is completely and permanently erased.</p>
+        <p>To delete every field marked for deletion at once, click the <span class="UIElement">Delete all Controls marked for Deletion</span> link at the top of the tab. It also asks you to confirm, and it can't be undone either.</p>
         <p>If you need the data in the deleted field to remain accessible on the Form, you can choose to move the field data to a different Form field. To do so, first select the Form field into which you wish to move the data from the provided dropdown, then click the <span class="UIElement">Remap </span>link. The existing data from the old Form instances will be remapped to the field you selected for all existing instances. It's best to remap the data to a <b style="font-style: italic;">new</b> Form field. If you remap the data to an existing field, any Form data in the existing field will be overwritten by the remapped data. Like deletion, remapping cannot be undone.</p>
         <p>In the example shown in the screen shot above, the <span class="ControlName">NewField </span>has been selected for remapping the data from <span class="ControlName">DeletedField2</span>. Clicking the <span class="UIElement">Remap </span>link will complete the remapping operation, and the existing data will be transferred into <span class="ControlName">NewField</span>.</p>
         <h2>More Configuration Tabs</h2>

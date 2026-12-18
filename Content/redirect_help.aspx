@@ -520,6 +520,9 @@
 				case "CTFILLDROPDOWNWITHFORMDATA":
 				r("custom_tasks2/form_custom_tasks.htm#FillDropdownWithFormData");
 				break;
+			case "CTRANDOMCODE":
+				r("custom_tasks2/form_custom_tasks.htm#RandomCode");
+				break;
 
 		//Form Data Mapping
 			case "CTCOPYFORMDATA":
@@ -692,6 +695,14 @@
 				break;
 				case "NOTEMPLATES":
 				r("implementersreference/template_library.htm#Folder");
+				break;
+
+		//Anonymous Verification
+			case "ANONVERIFYSETTINGS":
+				r("systemadministratorguide/user_authentication_settings.htm#Anonymous");
+				break;
+			case "REQUIREANONVERIFY":
+				r("implementersreference/process_timeline_user_activity.htm#Advanced");
 				break;
 
 

@@ -65,16 +65,16 @@
             <MadCap:dropDownBody>
                 <p>
                     <MadCap:keyword term="AddUser" />This API adds the specified user to the group. If the user is already in the group, a note of that will be made in the logs, but the function won't add a duplicate user to the group. This is an overloaded method with the following possible declarations:</p>
-                <p><code>public void AddUser(User <span class="CodeVariable">User</span>)</code>
+                <p><code>public bool AddUser(User <span class="CodeVariable">User</span>)</code>
                 </p>
-                <p><code>public void AddUser(string <span class="CodeVariable">UID</span>)
+                <p><code>public bool AddUser(string <span class="CodeVariable">UID</span>)
 </code>
                 </p>
                 <h4>Parameters</h4>
                 <p><b>UID:</b> The ID of the user to add to the group</p>
                 <p><b>User:</b> The actual user object to add to the group</p>
                 <h4>Returns</h4>
-                <p>None</p>
+                <p><b>Boolean:</b> True if the operation succeeds.</p>
                 <h4>Example</h4>
                 <p class="CodeBase">var <span class="CodeVariable">oUser </span>= User.GetUserByUserID(<span class="CodeVariable">bp</span>, "<span class="CodeOption">User 1</span>");<br />var <span class="CodeVariable">oGroup </span>= Group.GetGroupByName(<span class="CodeVariable">bp</span>, "<span class="CodeOption">Group 1</span>");<br /><br /><span class="CodeComment">// The following two calls do the same thing <br />// (add "User 1" to "Group 1")</span><br /><span class="CodeVariable">oGroup</span>.AddUser(<span class="CodeVariable">oUser</span>); <span class="CodeComment">// Call with the User object</span><br /><span class="CodeVariable">oGroup</span>.AddUser(<span class="CodeVariable">oUser</span>.UID); <span class="CodeComment">// Call with the User ID</span></p>
             </MadCap:dropDownBody>
@@ -90,7 +90,7 @@
                 <p><b>BP:</b> The bp environment</p>
                 <p><b>Name:</b> The name of the group to create</p>
                 <h4>Returns</h4>
-                <p>None</p>
+                <p><b>Group:</b> The new Group object.</p>
                 <h4>Example</h4>
                 <p class="CodeBase">var <span class="CodeVariable">oGroup </span>= Group.CreateGroup(<span class="CodeVariable">bp</span>, "<span class="CodeOption">Group 1</span>");</p>
             </MadCap:dropDownBody>
@@ -119,11 +119,11 @@
                 <p>This API will remove the Group from the system.</p>
                 <h4>Parameters</h4>
                 <p><b>BP:</b> The BP Logix environment.</p>
-                <p><b>GroupName:</b> The string name of the group to delete.</p>
+                <p><b>GID:</b> The ID of the group to delete.</p>
                 <h4>Returns</h4>
                 <p><b>Boolean:</b> Returns false of the operation fails.</p>
                 <h4>Example</h4>
-                <p class="CodeBase">bool <span class="CodeVariable">deleted </span>= DeleteGroup(<span class="CodeVariable">bp</span>, "<span class="CodeOption">GroupName</span>");</p>
+                <p class="CodeBase">bool <span class="CodeVariable">deleted </span>= Group.DeleteGroup(<span class="CodeVariable">bp</span>, "<span class="CodeOption">GID</span>");</p>
             </MadCap:dropDownBody>
         </MadCap:dropDown>
         <MadCap:dropDown>
