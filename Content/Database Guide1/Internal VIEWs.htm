@@ -8,11 +8,11 @@
         <h1>
             <MadCap:concept term="Database;Developer" /><a name="InternalViews"></a>Internal Database Views</h1>
         <p>
-            <MadCap:keyword term="Database" />A user with IT Admin access can create an internal SQL View in Process Director’s database. The views will be created on the database after clicking the <span class="UIElement">Create Internal VIEWs</span> link on the IT Admin’s troubleshooting page.</p>
+            <MadCap:keyword term="Database" />A user with IT Admin access can create an internal SQL View in Process Director’s database. The views will be created on the database after clicking the <span class="UIElement">Create internal VIEWs</span> link on the IT Admin’s troubleshooting page.</p>
         <p>
             <img src="../Resources/Images/Database Guide1/Internal VIEWs.jpg" style="visibility: visible;mso-wrap-style: square;width: 576px;height: 322px;" />
         </p>
-        <p>We have included multiple pre-constructed Views for use with the reporting and they could also be used in your Knowledge Views. Here is a detailed description of each field in the Views. At the end of this section, there is a short explanation of some of the more advanced database concepts that are implicated by using these Views.</p>
+        <p>We have included multiple pre-constructed Views for use with the reporting and they could also be used in your Knowledge Views. Here is a detailed description of each field in the Views.</p>
         <h2><a name="Enumerators"></a>Enumerators <a href="#Enumerators" class="anchor">#</a></h2>
         <p>Several of the Views use common enumerators for status, termination reason, etc.</p>
         <h4>IsTimeline Enumerator</h4>
@@ -51,15 +51,19 @@
             <tbody>
                 <tr class="TableStyle-Simple-Body-Row1">
                     <td class="TableStyle-Simple-BodyE-Column1-Row1">0</td>
-                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Pending. The process is pending (not yet running.</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Pending. The process is pending (not yet running).</td>
                 </tr>
                 <tr class="TableStyle-Simple-Body-Row2">
                     <td class="TableStyle-Simple-BodyE-Column1-Row2">1</td>
                     <td class="TableStyle-Simple-BodyD-Column1-Row2">Active. The process is running.</td>
                 </tr>
                 <tr class="TableStyle-Simple-Body-Row1">
-                    <td class="TableStyle-Simple-BodyB-Column1-Row1">2</td>
-                    <td class="TableStyle-Simple-BodyA-Column1-Row1"> Inactive. The process has been completed</td>
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">2</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1"> Inactive. The process has been completed</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyB-Column1-Row2">3</td>
+                    <td class="TableStyle-Simple-BodyA-Column1-Row2">Pending Active. The process is waiting to start running asynchronously.</td>
                 </tr>
             </tbody>
         </table>
@@ -112,8 +116,20 @@
                     <td class="TableStyle-Simple-BodyD-Column1-Row2">Notified. This value indicates it was a notify step/activity and the user was notified (so it shows up in the routing slip).</td>
                 </tr>
                 <tr class="TableStyle-Simple-Body-Row1">
-                    <td class="TableStyle-Simple-BodyB-Column1-Row1">8</td>
-                    <td class="TableStyle-Simple-BodyA-Column1-Row1">Stopped. Process stopped at this activity, no dependencies will be met.</td>
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">8</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Stopped. Process stopped at this activity, no dependencies will be met.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">9</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">Break. An iteration break condition was met, which stopped this running step or activity.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">10</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Restart. An iteration restart condition was met, which stopped this running step or activity.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyB-Column1-Row2">11</td>
+                    <td class="TableStyle-Simple-BodyA-Column1-Row2">Condition Met. A condition set on the activity was met, which completed it.</td>
                 </tr>
             </tbody>
         </table>
@@ -437,7 +453,7 @@
                             <td class="TableStyle-Simple-BodyB-Column1-Row2">ElapsedSeconds</td>
                             <td class="TableStyle-Simple-BodyB-Column1-Row2">int</td>
                             <td class="TableStyle-Simple-BodyB-Column1-Row2">&#160;</td>
-                            <td class="TableStyle-Simple-BodyB-Column1-Row2">No</td>
+                            <td class="TableStyle-Simple-BodyB-Column1-Row2">Yes</td>
                             <td class="TableStyle-Simple-BodyB-Column1-Row2">The number of seconds that have elapsed since the process started, or the total runtime for the task, if complete.</td>
                             <td class="TableStyle-Simple-BodyA-Column1-Row2">&#160;</td>
                         </tr>
@@ -818,7 +834,7 @@
                         <tr class="TableStyle-Simple-Body-Row2">
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">Result</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">nvarchar</td>
-                            <td class="TableStyle-Simple-BodyE-Column1-Row2">&#160;</td>
+                            <td class="TableStyle-Simple-BodyE-Column1-Row2">256</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">Yes</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">The activity result, or the branch name taken for a step.</td>
                             <td class="TableStyle-Simple-BodyD-Column1-Row2">&#160;</td>
@@ -891,7 +907,7 @@
                             <td class="TableStyle-Simple-BodyB-Column1-Row1">ElapsedSeconds</td>
                             <td class="TableStyle-Simple-BodyB-Column1-Row1">int</td>
                             <td class="TableStyle-Simple-BodyB-Column1-Row1">&#160;</td>
-                            <td class="TableStyle-Simple-BodyB-Column1-Row1">No</td>
+                            <td class="TableStyle-Simple-BodyB-Column1-Row1">Yes</td>
                             <td class="TableStyle-Simple-BodyB-Column1-Row1">The number of seconds that have elapsed since the process started, or the total run time for the task, if complete.</td>
                             <td class="TableStyle-Simple-BodyA-Column1-Row1">&#160;</td>
                         </tr>
@@ -1222,7 +1238,7 @@
                                 <p>nvarchar</p>
                             </td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">
-                                <p>128</p>
+                                <p>256</p>
                             </td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">
                                 <p>Yes</p>
@@ -1262,7 +1278,7 @@
                             <td class="TableStyle-Simple-BodyB-Column1-Row1">ElapsedSeconds</td>
                             <td class="TableStyle-Simple-BodyB-Column1-Row1">int</td>
                             <td class="TableStyle-Simple-BodyB-Column1-Row1">&#160;</td>
-                            <td class="TableStyle-Simple-BodyB-Column1-Row1">No</td>
+                            <td class="TableStyle-Simple-BodyB-Column1-Row1">Yes</td>
                             <td class="TableStyle-Simple-BodyB-Column1-Row1">The number of seconds that have elapsed since the process started, or the total runtime for the task, if complete.</td>
                             <td class="TableStyle-Simple-BodyA-Column1-Row1">&#160;</td>
                         </tr>
@@ -1362,7 +1378,7 @@
                                 <p>The kind of task that has been assigned to the user.</p>
                             </td>
                             <td class="TableStyle-Simple-BodyD-Column1-Row1">
-                                <p>0 = NotSet<br />1 = Workflow Task<br />2 = Check Out<br />3 = Saved Form Instance<br />4 = Process Timeline Task</p>
+                                <p>0 = NotSet<br />1 = Workflow Task<br />2 = Check Out<br />3 = Saved Form Instance<br />4 = Process Timeline Task<br />5 = Object Check Out</p>
                             </td>
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row2">
@@ -1403,6 +1419,7 @@
                             </td>
                             <td class="TableStyle-Simple-BodyD-Column1-Row1">
                                 <p>0 = NotSet<br />1 = Document<br />7 = Workflow Instance<br />60 = Process Timeline Instance</p>
+                                <p>An object check-out (TaskListType 5) can use other values. See nType in <a href="Table Field Enumerators.htm">Table Field Enumerators</a>.</p>
                             </td>
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row2">
@@ -1701,7 +1718,7 @@
                                 <p>The type of authorization used to allow the user into Process Director</p>
                             </td>
                             <td class="TableStyle-Simple-BodyD-Column1-Row2">
-                                <p>0 = BuiltIn<br />1 = Windows<br />2 = LDAP<br />3 = External</p>
+                                <p>0 = BuiltIn<br />1 = Windows<br />2 = LDAP<br />3 = External<br />4 = SAML<br />5 = Header</p>
                             </td>
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row1">
@@ -1766,7 +1783,7 @@
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row2">
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">CustomString</td>
-                            <td class="TableStyle-Simple-BodyE-Column1-Row2">Nvarchar</td>
+                            <td class="TableStyle-Simple-BodyE-Column1-Row2">nvarchar</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">1024</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">Yes</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">The Custom String user attribute.</td>
@@ -1774,7 +1791,7 @@
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row1">
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">CustomString2</td>
-                            <td class="TableStyle-Simple-BodyE-Column1-Row1">Nvarchar</td>
+                            <td class="TableStyle-Simple-BodyE-Column1-Row1">nvarchar</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">1024</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">Yes</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">The Custom String 2 user attribute.</td>
@@ -1792,7 +1809,7 @@
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row1">
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">CustomDate</td>
-                            <td class="TableStyle-Simple-BodyE-Column1-Row1">DateTime</td>
+                            <td class="TableStyle-Simple-BodyE-Column1-Row1">datetime</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">&#160;</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">Yes</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">The Custom Date user attribute.</td>
@@ -1800,7 +1817,7 @@
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row2">
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">Phone</td>
-                            <td class="TableStyle-Simple-BodyE-Column1-Row2">Nvarchar</td>
+                            <td class="TableStyle-Simple-BodyE-Column1-Row2">nvarchar</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">64</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">Yes</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">The Phone user attribute.</td>
@@ -1808,7 +1825,7 @@
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row1">
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">Description</td>
-                            <td class="TableStyle-Simple-BodyE-Column1-Row1">Nvarchar</td>
+                            <td class="TableStyle-Simple-BodyE-Column1-Row1">nvarchar</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">1024</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">Yes</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">The Description user attribute.</td>
@@ -1816,7 +1833,7 @@
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row2">
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">Title</td>
-                            <td class="TableStyle-Simple-BodyE-Column1-Row2">Nvarchar</td>
+                            <td class="TableStyle-Simple-BodyE-Column1-Row2">nvarchar</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">256</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">Yes</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">The Title user attribute.</td>
@@ -1824,7 +1841,7 @@
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row1">
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">Office</td>
-                            <td class="TableStyle-Simple-BodyE-Column1-Row1">Nvarchar</td>
+                            <td class="TableStyle-Simple-BodyE-Column1-Row1">nvarchar</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">256</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">Yes</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">The Office user attribute.</td>
@@ -1832,15 +1849,15 @@
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row2">
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">Company</td>
-                            <td class="TableStyle-Simple-BodyE-Column1-Row2">Nvarchar</td>
+                            <td class="TableStyle-Simple-BodyE-Column1-Row2">nvarchar</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">256</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">Yes</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">The Company user attribute.</td>
                             <td class="TableStyle-Simple-BodyD-Column1-Row2">&#160;</td>
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row1">
-                            <td class="TableStyle-Simple-BodyE-Column1-Row1">Department</td>
-                            <td class="TableStyle-Simple-BodyE-Column1-Row1">Nvarchar</td>
+                            <td class="TableStyle-Simple-BodyE-Column1-Row1">Dept</td>
+                            <td class="TableStyle-Simple-BodyE-Column1-Row1">nvarchar</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">256</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">Yes</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">The Department user attribute.</td>
@@ -1848,7 +1865,7 @@
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row2">
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">LegalEntity</td>
-                            <td class="TableStyle-Simple-BodyE-Column1-Row2">Nvarchar</td>
+                            <td class="TableStyle-Simple-BodyE-Column1-Row2">nvarchar</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">256</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">Yes</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">The LegalEntityuser attribute.</td>
@@ -1856,7 +1873,7 @@
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row1">
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">BusinessUnit</td>
-                            <td class="TableStyle-Simple-BodyE-Column1-Row1">Nvarchar</td>
+                            <td class="TableStyle-Simple-BodyE-Column1-Row1">nvarchar</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">256</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">Yes</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">The BusinessUnit user attribute.</td>
@@ -1864,7 +1881,7 @@
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row2">
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">Country</td>
-                            <td class="TableStyle-Simple-BodyE-Column1-Row2">Nvarchar</td>
+                            <td class="TableStyle-Simple-BodyE-Column1-Row2">nvarchar</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">256</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">Yes</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row2">The Country user attribute.</td>
@@ -1872,7 +1889,7 @@
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row1">
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">Location</td>
-                            <td class="TableStyle-Simple-BodyE-Column1-Row1">Nvarchar</td>
+                            <td class="TableStyle-Simple-BodyE-Column1-Row1">nvarchar</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">256</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">Yes</td>
                             <td class="TableStyle-Simple-BodyE-Column1-Row1">The Location user attribute.</td>
@@ -1880,7 +1897,7 @@
                         </tr>
                         <tr class="TableStyle-Simple-Body-Row2">
                             <td class="TableStyle-Simple-BodyB-Column1-Row2">ManagerUID</td>
-                            <td class="TableStyle-Simple-BodyB-Column1-Row2">Nvarchar</td>
+                            <td class="TableStyle-Simple-BodyB-Column1-Row2">varchar</td>
                             <td class="TableStyle-Simple-BodyB-Column1-Row2">36</td>
                             <td class="TableStyle-Simple-BodyB-Column1-Row2">Yes</td>
                             <td class="TableStyle-Simple-BodyB-Column1-Row2">The User UID of the user's Manager.</td>
