@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" xml:lang="en-us">
+    <head>
+        <link href="../Resources/TableStyles/Simple.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/Stylesheets/MainStyles.css" rel="stylesheet" type="text/css" />
+    </head>
+    <body>
+        <h1>
+            <MadCap:keyword term="AI Implementor;AI Implementor Troubleshooting;PD Link Troubleshooting;Connection Test" />
+            <MadCap:concept term="AI Implementor" />Troubleshooting the AI Implementor</h1>
+        <p class="Important">
+            <img src="../Resources/Images/i.png" title="Important" alt="Important" /> This topic discusses a feature that is in preview and under active development, and is subject to change without notice.</p>
+        <h2>PD Link Doesn't Open</h2>
+        <table style="width: 100%;mc-table-style: url('../Resources/TableStyles/Simple.css');" class="TableStyle-Simple" cellspacing="0">
+            <col class="TableStyle-Simple-Column-Column1" />
+            <col class="TableStyle-Simple-Column-Column1" />
+            <thead>
+                <tr class="TableStyle-Simple-Head-Header1">
+                    <th class="TableStyle-Simple-HeadE-Column1-Header1">What you see</th>
+                    <th class="TableStyle-Simple-HeadD-Column1-Header1">What to do</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">A 401 error for either page</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Grant Read access to the file. See <a href="PD Link Installation.htm">Installing the Pages</a>.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">"PD Link is not set up yet. Ask a PD administrator."</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">Complete the <a href="PD Link Setup.htm">PD Link Setup Page</a>.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">"PD Link is not ready yet. Ask a PD administrator."</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Open the setup page. It explains the cause, which is usually that the <code>App_Data/pd-link</code> folder isn't locked down.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">"Only a Process Director system administrator can set up PD Link."</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">Sign in as a user with the <span class="ControlName">System Administrator</span> property.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">"You are not in the PD group ..."</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Add the user to the group named in the message.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">"This Process Director site's Content-Security-Policy header does not allow the Approvia AI chat ..."</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">Add the chat's address to the header's <code>frame-src</code> directive, then recycle the application pool. See <a href="PD Link Installation.htm#CSP">Content-Security-Policy Header</a>.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">"PD Link has not started: the browser did not run its script."</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Add <code>'unsafe-inline'</code> to the header's <code>script-src</code> and <code>style-src</code> directives. See <a href="PD Link Installation.htm#CSP">Content-Security-Policy Header</a>.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">"PD Link refuses to run inside a frame."</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">Open <code>pd-link.aspx</code> directly in the browser, not inside another page.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">"You are impersonating another Process Director user in this browser ..."</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Stop impersonating, then open PD Link again.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">The chat reports that PD Link didn't answer, or could not confirm that this site may open it</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">Check the addresses on the setup page, and confirm with BP&#160;Logix that the installation is registered.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyB-Column1-Row1">The chat opens, but the AI Implementor isn't available</td>
+                    <td class="TableStyle-Simple-BodyA-Column1-Row1">Check <span class="ControlName">Allow experimental chats and agents</span> on the setup page, then open PD Link again.</td>
+                </tr>
+            </tbody>
+        </table>
+        <h2><a name="ConnectionTest"></a>Connection Test Messages</h2>
+        <p>These messages appear when you click <span class="UIElement">Test the connection</span> on the setup page.</p>
+        <table style="width: 100%;mc-table-style: url('../Resources/TableStyles/Simple.css');" class="TableStyle-Simple" cellspacing="0">
+            <col class="TableStyle-Simple-Column-Column1" />
+            <col class="TableStyle-Simple-Column-Column1" />
+            <thead>
+                <tr class="TableStyle-Simple-Head-Header1">
+                    <th class="TableStyle-Simple-HeadE-Column1-Header1">Message</th>
+                    <th class="TableStyle-Simple-HeadD-Column1-Header1">What it means</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">"Approvia AI accepted PD Link's sign-in."</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">The connection works. The test doesn't check the tenant name.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">"The folder is not locked down ..."</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">Click <span class="UIElement">Lock down now</span> on the setup page.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">"PD Link could not reach Approvia AI at ..."</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">The API address is wrong, or a firewall or proxy prevents the server from reaching it. On Process Director v5.x, also check the server's TLS 1.2 settings.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">The address answered, but not as the Approvia AI API</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">The API address is wrong. A common cause is entering the chat's address instead.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">"Approvia AI refused PD Link's sign-in (HTTP 401): this server's clock is ..."</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Correct the server's clock. It must be accurate to within one minute.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">"Approvia AI refused PD Link's sign-in (HTTP 401)."</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">BP&#160;Logix hasn't registered the installation yet, or the registration doesn't match the address, audience, or key on this page.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">"Approvia AI knows this install but does not let it use chats"</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Ask BP&#160;Logix to correct the registration.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyB-Column1-Row2">"Approvia AI could not check sign-ins just now"</td>
+                    <td class="TableStyle-Simple-BodyA-Column1-Row2">Wait a minute and try again.</td>
+                </tr>
+            </tbody>
+        </table>
+        <h2>Steps That Fail</h2>
+        <table style="width: 100%;mc-table-style: url('../Resources/TableStyles/Simple.css');" class="TableStyle-Simple" cellspacing="0">
+            <col class="TableStyle-Simple-Column-Column1" />
+            <col class="TableStyle-Simple-Column-Column1" />
+            <thead>
+                <tr class="TableStyle-Simple-Head-Header1">
+                    <th class="TableStyle-Simple-HeadE-Column1-Header1">What you see</th>
+                    <th class="TableStyle-Simple-HeadD-Column1-Header1">What to do</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">The chat won't run steps because of the system kind</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Set the system kind to Development or Test on the setup page, if that's correct for this system.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">"Changes are turned off on this Process Director."</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">PD Link is <a href="AI Implementor Permissions.htm#ReadOnly">read-only</a>. Remove the setting if changes should be allowed.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">"Your Process Director user does not have the implementor setting ..."</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Check <span class="ControlName">Developer (Content List/Home page)</span> for the user or one of the user's groups.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">"You do not have Write permission there in Process Director."</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">Grant the user Write permission on the folder or object. A similar message appears for Delete permission.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">"Process Director has no object with id ... that you can read."</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">The object doesn't exist, or the user doesn't have Read permission on it.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">"PD Link could not remove the stored passwords and keys from this export"</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">Update PD Link to release 2026.12.17 or higher. If the message continues, report the object to BP&#160;Logix.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">A message says that you are signed out of Process Director</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Sign in again on the tab that PD Link opens, then run the step again.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">"Another Process Director user has this folder locked"</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">Wait for the other user to release the folder.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">The import reports errors or warnings</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Some objects may have been imported. Check the target folder before you try again, and ask the AI Implementor what failed.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">The import is refused because the package isn't signed</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">Your installation requires signed PDZ packages, which the AI Implementor can't create.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyB-Column1-Row1">The status is <span class="Code">May have run — check PD.</span></td>
+                    <td class="TableStyle-Simple-BodyA-Column1-Row1">Check whether the change was made in Process Director before you run the step again.</td>
+                </tr>
+            </tbody>
+        </table>
+        <h2>Problems in an Application It Built</h2>
+        <p>Describe the problem in the same conversation. Include what you did, which user you were, what you expected, and what happened. Attach a screen capture if you can. The AI Implementor can read the objects again to look for the cause. If you have permission to read logs, it can read those too.</p>
+        <h2>Contacting Support</h2>
+        <p>If you can't resolve a problem, contact BP&#160;Logix. Include the Process Director version, the PD Link release from the setup page, the time of the problem, and the full text of any message.</p>
+        <p class="Important">
+            <img src="../Resources/Images/i.png" title="Important" alt="Important" /> Don't send the App_Data/pd-link folder or any of its files. They contain a private key.</p>
+    </body>
+</html>

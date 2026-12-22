@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" xml:lang="en-us">
+    <head>
+        <link href="../Resources/TableStyles/Simple.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/Stylesheets/MainStyles.css" rel="stylesheet" type="text/css" />
+    </head>
+    <body>
+        <h1>
+            <MadCap:keyword term="PD Link;PD Link Maintenance;PD Link Update;PD Link Key" />
+            <MadCap:concept term="AI Implementor" />Maintaining PD Link</h1>
+        <p class="Important">
+            <img src="../Resources/Images/i.png" title="Important" alt="Important" /> This topic discusses a feature that is in preview and under active development, and is subject to change without notice.</p>
+        <p>This topic describes the tasks a system administrator may need to perform after PD Link is set up.</p>
+        <p class="Important">
+            <img src="../Resources/Images/i.png" title="Important" alt="Important" /> BP&#160;Logix works with every customer to set up PD Link. Please don't attempt the setup without our assistance. For Cloud customers, BP&#160;Logix will perform most of the configuration. For on-premise customers, BP&#160;Logix will help you complete it. The setup is documented primarily for on-premise customers, and to give all customers an understanding of how PD Link is configured.</p>
+        <p class="Important">
+            <img src="../Resources/Images/i.png" title="Important" alt="Important" /> The App_Data/pd-link folder contains PD Link's private key in plain text. Anyone who can read it can sign in as any PD Link user of your installation. Include the folder in your protected server backups, but keep it out of file shares, support bundles, and tickets, and never send it to BP&#160;Logix.</p>
+        <h2><a name="Update"></a>Updating PD Link</h2>
+        <ol>
+            <li>On the setup page, in the <span class="ProcessDirectorObject">Updates</span> section, click <span class="UIElement">Check for updates</span>.</li>
+            <li>If a newer release is available, click <span class="UIElement">Install</span> and confirm.</li>
+            <li>When the installation finishes, reload the page. Process Director compiles the new pages, which can take a minute.</li>
+        </ol>
+        <p>Before it replaces anything, PD Link confirms that the release is signed by BP&#160;Logix, is meant for your environment, and is newer than the one you have. It then copies the current pages to <code>App_Data/pd-link/backup/&lt;version&gt;</code>.</p>
+        <h3>Write Access</h3>
+        <p>To install an update from the setup page, the site's application pool needs Modify access to the two PD Link pages, and permission to create and delete files in the <code>custom</code> folder. A server administrator can grant this access by running the following commands:</p>
+        <p class="CodeBase">$pool = "IIS AppPool\&lt;app pool name&gt;"<br />icacls "&lt;site&gt;\custom\pd-link.aspx" /grant "${pool}:(M)"<br />icacls "&lt;site&gt;\custom\pd-link-setup.aspx" /grant "${pool}:(M)"<br />icacls "&lt;site&gt;\custom" /grant "${pool}:(WD,DC)"</p>
+        <p class="PDNote">
+            <img src="../Resources/Images/i2.png" title="Note" alt="Note" /> This access enables the application pool to add pages that IIS will run. If your security policy doesn't allow that, update the pages by hand instead.</p>
+        <h3>Updating by Hand</h3>
+        <p>If PD Link can't write to the <code>custom</code> folder, the page offers <span class="UIElement">Download the verified release</span>. PD Link performs the same checks on the release, then downloads it to your browser as a ZIP file. Copy the two pages in it over the existing pages in the <code>custom</code> folder.</p>
+        <h3>Returning to an Earlier Release</h3>
+        <p>Copy the two pages from <code>App_Data/pd-link/backup/&lt;version&gt;</code> over the pages in the <code>custom</code> folder. Copy over the existing files instead of deleting them first, so that they keep their access settings.</p>
+        <h2><a name="ChangeKey"></a>Changing the Key</h2>
+        <ol>
+            <li>On the setup page, click <span class="UIElement">Add a second key</span>.</li>
+            <li>Send the new registration block to BP&#160;Logix.</li>
+            <li>When BP&#160;Logix confirms that the new key is registered, click <span class="UIElement">Make this the signing key</span> beside it.</li>
+            <li>Wait 10 minutes, then click <span class="UIElement">Remove</span> beside the old key, and ask BP&#160;Logix to remove it from your registration.</li>
+        </ol>
+        <p>If a key may have been exposed, tell BP&#160;Logix right away, so that the old key can be replaced in your registration in one step.</p>
+        <h2><a name="DeleteData"></a>Deleting a User's Data</h2>
+        <ol>
+            <li>On the setup page, in the <span class="ProcessDirectorObject">Users</span> section, select from 1 to 50 users.</li>
+            <li>Click <span class="UIElement">Delete data in Approvia AI</span> and confirm.</li>
+        </ol>
+        <p>This deletes the saved chats and memories of those users. It can't be undone. It doesn't delete agents saved for your installation, or the service's logs and diagnostic records. See <a href="AI Implementor Data.htm">Data and Security</a>.</p>
+        <h2>Using Several Web Servers</h2>
+        <p>If Process Director runs on more than one web server, set up PD Link on one of them. Then copy <code>App_Data/pd-link/config.json</code> to each of the other servers, open the setup page on each one, and click <span class="UIElement">Lock down now</span>. Settings are saved only on the server where you change them, so copy the file again after each change.</p>
+        <h2>Turning PD Link Off</h2>
+        <p>You can stop the AI Implementor in several ways, depending on how much you want to turn off.</p>
+        <table style="width: 100%;mc-table-style: url('../Resources/TableStyles/Simple.css');" class="TableStyle-Simple" cellspacing="0">
+            <col class="TableStyle-Simple-Column-Column1" />
+            <col class="TableStyle-Simple-Column-Column1" />
+            <thead>
+                <tr class="TableStyle-Simple-Head-Header1">
+                    <th class="TableStyle-Simple-HeadE-Column1-Header1">To do this</th>
+                    <th class="TableStyle-Simple-HeadD-Column1-Header1">Do this</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">Hide the AI Implementor</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Uncheck <span class="ControlName">Allow experimental chats and agents</span> on the setup page.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">Stop all steps, including reads</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">Set the system kind to <span class="Code">Production</span> on the setup page.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">Stop changes, but allow reads</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Make PD Link <a href="AI Implementor Permissions.htm#ReadOnly">read-only</a>.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">Stop one person from using it</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">Remove that person from the user group.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyB-Column1-Row1">Remove PD Link</td>
+                    <td class="TableStyle-Simple-BodyA-Column1-Row1">Follow the steps below.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>To remove PD Link completely:</p>
+        <ol>
+            <li>In the chat, ask the AI Implementor to delete any agents that were saved for your installation.</li>
+            <li>On the setup page, delete your users' data.</li>
+            <li>Delete <code>pd-link.aspx</code> and <code>pd-link-setup.aspx</code> from the <code>custom</code> folder, and delete the <code>App_Data/pd-link</code> folder.</li>
+            <li>If you added the read-only setting, remove it from <code>custom/vars.cs.ascx</code>.</li>
+            <li>Ask BP&#160;Logix to remove your registration.</li>
+        </ol>
+    </body>
+</html>

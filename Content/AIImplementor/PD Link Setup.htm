@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" xml:lang="en-us">
+    <head>
+        <link href="../Resources/Stylesheets/MainStyles.css" rel="stylesheet" type="text/css" />
+    </head>
+    <body>
+        <h1>
+            <MadCap:keyword term="PD Link;PD Link Setup;pd-link-setup.aspx;Tenant;System Kind" />
+            <MadCap:concept term="AI Implementor" />PD Link Setup Page</h1>
+        <p class="Important">
+            <img src="../Resources/Images/i.png" title="Important" alt="Important" /> This topic discusses a feature that is in preview and under active development, and is subject to change without notice.</p>
+        <p>The <span class="ProcessDirectorObject">PD Link setup</span> page connects your Process Director installation to Approvia AI. To open it, sign in as a system administrator and browse to <code>https://&lt;your site&gt;/custom/pd-link-setup.aspx</code>. Only users with the <span class="ControlName">System Administrator</span> property can open the page. The <span class="ControlName">System User Admin</span> property isn't sufficient.</p>
+        <p class="Important">
+            <img src="../Resources/Images/i.png" title="Important" alt="Important" /> BP&#160;Logix works with every customer to set up PD Link. Please don't attempt the setup without our assistance. For Cloud customers, BP&#160;Logix will perform most of the configuration. For on-premise customers, BP&#160;Logix will help you complete it. The setup is documented primarily for on-premise customers, and to give all customers an understanding of how PD Link is configured.</p>
+        <h2>Setting Up PD Link for the First Time</h2>
+        <p>Until PD Link is set up, the first three sections of the page appear as a single form.</p>
+        <p>
+            <img src="../Resources/Images/AIImplementor/PDLinkSetup1.png" title="The PD Link setup page before PD Link is set up" alt="The PD Link setup page before PD Link is set up" style="width: 560px;height: auto;border: 1px solid #082f4d;" />
+        </p>
+        <ol>
+            <li>In <span class="ControlName">Approvia AI address</span>, enter <code>https://app-staging.approvia.ai</code>.</li>
+            <li>Under <span class="ControlName">What kind of system is this Process Director?</span>, select <span class="Code">Development</span> or <span class="Code">Test</span>.</li>
+            <li>Check <span class="ControlName">Allow experimental chats and agents</span>. The AI Implementor doesn't appear in the chat until this option is checked.</li>
+            <li>Under <span class="ControlName">The PD user group that may use Approvia AI</span>, type part of the group's name in the <span class="ControlName">Search</span> box, click <span class="UIElement">Find groups</span>, and select the group. Confirm that the page shows the correct group beside <span class="ControlName">Chosen</span>.</li>
+            <li>In <span class="ControlName">Tenant</span>, enter the tenant name exactly as BP&#160;Logix sent it to you.</li>
+            <li>In <span class="ControlName">Approvia AI API address</span>, enter <code>https://api-staging.approvia.ai</code>. Leave <span class="ControlName">Audience</span>, under <span class="UIElement">Advanced</span>, as it is unless BP&#160;Logix gives you a different value.</li>
+            <li>Click <span class="UIElement">Save and make a key</span>. If a value isn't accepted, the page outlines that field in red and explains why.</li>
+            <li>Confirm that the page shows <span class="ControlName">Folder locked down</span>. If it doesn't, click <span class="UIElement">Lock down now</span>.</li>
+            <li>Click <span class="UIElement">Copy</span> to copy the registration block, and send it to BP&#160;Logix. It contains public keys only.</li>
+            <li>When BP&#160;Logix confirms that your installation is registered, click <span class="UIElement">Test the connection</span>. See <a href="AI Implementor Troubleshooting.htm#ConnectionTest">Connection Test Messages</a> if the test doesn't succeed.</li>
+            <li>Ask a member of the user group to open <code>https://&lt;your site&gt;/custom/pd-link.aspx</code>, and confirm that the AI Implementor appears.</li>
+        </ol>
+        <h2>Settings</h2>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Chat address and system kind</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li><span class="ControlName">Approvia AI address</span>: The address of the chat. Use only the address that BP&#160;Logix gives you, with no path after the host name.</li>
+                    <li><span class="ControlName">What kind of system is this Process Director?</span>: One of <span class="Code">Development</span>, <span class="Code">Test</span>, <span class="Code">Production</span>, or <span class="Code">Not sure (treated as production)</span>. The AI Implementor runs steps only on a system marked Development or Test. PD Link relies on this setting, and doesn't check what kind of system it really is.</li>
+                    <li><span class="ControlName">Allow experimental chats and agents</span>: Shows chats and agents that are still being tested. The AI Implementor is one of them. This option is unchecked by default.</li>
+                </ul>
+                <p>Changes to the address and system kind apply the next time that PD Link is opened. A change to the experimental option applies from the next sign-in.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Who may use the chat</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <ul>
+                    <li><span class="ControlName">The PD user group that may use Approvia AI</span>: The one user group whose members can sign in to the chat. To choose a different group later, click <span class="UIElement">Change to another group</span>, select the group, and click <span class="UIElement">Use this group</span>. The change applies from the next sign-in.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Keys and registration</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Each installation has its own pair of keys. PD Link uses the private key to sign users in, and BP&#160;Logix receives only the public key.</p>
+                <ul>
+                    <li><span class="ControlName">Tenant</span>: The tenant name that BP&#160;Logix assigned to this installation.</li>
+                    <li><span class="ControlName">Approvia AI API address</span>: The address of the Approvia AI service.</li>
+                    <li><span class="ControlName">Audience</span>: A name that must match your registration with BP&#160;Logix. It's filled in from the API address. Change it only if BP&#160;Logix asks you to.</li>
+                    <li><span class="UIElement">Test the connection</span>: Sends a test sign-in from the Process Director server to Approvia AI, and reports the result.</li>
+                    <li><span class="UIElement">Add a second key</span>, <span class="UIElement">Make this the signing key</span>, and <span class="UIElement">Remove</span>: Used to replace the key. See <a href="PD Link Maintenance.htm#ChangeKey">Changing the Key</a>.</li>
+                </ul>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Folder lock-down</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>PD Link's settings, including its private key, are stored in <code>App_Data/pd-link</code>. PD Link won't sign anyone in until only the site's application pool, the SYSTEM account, and the server's Administrators can read that folder. PD Link applies this restriction during setup. If Windows prevents it, this section shows the cause, a <span class="UIElement">Lock down now</span> button, and a command that a server administrator can run instead.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Users</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Lists everyone who has signed in through PD Link. For each <span class="ControlName">User</span>, the list shows the <span class="ControlName">First sign-in</span>, <span class="ControlName">Last sign-in</span>, and <span class="ControlName">Last delete request</span>. To delete data for selected users, see <a href="PD Link Maintenance.htm#DeleteData">Deleting a User's Data</a>.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Updates</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Shows the PD Link release that's running, and enables you to check for and install a newer one. See <a href="PD Link Maintenance.htm#Update">Updating PD Link</a>.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <p>
+            <img src="../Resources/Images/AIImplementor/PDLinkSetup2.png" title="The chat address and user group sections of the setup page" alt="The chat address and user group sections of the setup page" style="width: 620px;height: auto;border: 1px solid #082f4d;" />
+        </p>
+        <p>
+            <img src="../Resources/Images/AIImplementor/PDLinkSetup3.png" title="The keys and registration section of the setup page" alt="The keys and registration section of the setup page" style="width: 620px;height: auto;border: 1px solid #082f4d;" />
+        </p>
+        <p>
+            <img src="../Resources/Images/AIImplementor/PDLinkSetup4.png" title="The folder, users, and updates sections of the setup page" alt="The folder, users, and updates sections of the setup page" style="width: 620px;height: auto;border: 1px solid #082f4d;" />
+        </p>
+    </body>
+</html>

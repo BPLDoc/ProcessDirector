@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" xml:lang="en-us">
+    <head>
+        <link href="../Resources/Stylesheets/MainStyles.css" rel="stylesheet" type="text/css" />
+    </head>
+    <body>
+        <h1>
+            <MadCap:keyword term="AI Implementor;AI Implementor Tutorial" />
+            <MadCap:concept term="AI Implementor" />Tutorial: Building Your First Application</h1>
+        <p class="Important">
+            <img src="../Resources/Images/i.png" title="Important" alt="Important" /> This topic discusses a feature that is in preview and under active development, and is subject to change without notice.</p>
+        <p>In this tutorial, you'll use the AI Implementor to build a small time off request application with a Form, an approval process, and a Knowledge View. You'll then change it.</p>
+        <p>The AI Implementor's replies aren't the same every time. Its questions, and the names it chooses, will differ from the ones described here.</p>
+        <h2>Before You Begin</h2>
+        <ul>
+            <li>PD Link must be <a href="PD Link Setup.htm">set up</a>, on a system marked Development or Test.</li>
+            <li>You must be a member of the user group that can use the chat, and have the Developer property, if your version has it.</li>
+            <li>You need a folder where you have Read, Write, and Delete permission. This tutorial uses one named <span class="ProcessDirectorObject">AI Tutorial</span>.</li>
+            <li>You need a user group to receive the approval tasks. This tutorial uses one named <span class="ProcessDirectorObject">HR Team</span>. Add yourself to it, so that you can complete the tasks.</li>
+        </ul>
+        <h2>Step 1: Make the Request</h2>
+        <ol>
+            <li>Open <code>https://&lt;your site&gt;/custom/pd-link.aspx</code>, and click <span class="UIElement">New chat</span>.</li>
+            <li>Enter the following request, and click <span class="UIElement">Send</span>:
+                <p class="CodeBase">Build a time off request application in the AI Tutorial folder.<br />Employees enter a start date, an end date, a type of leave (vacation,<br />sick, or personal), the number of days, and a reason. The end date<br />can't be before the start date. The HR Team group approves or rejects each request. If a<br />request is rejected, a comment is required. Add a view that lists all<br />requests and their status. Don't build a workspace.</p>
+            </li>
+            <li>When a step appears, read what it will do, and click <span class="UIElement">Run in PD Link</span>. The first steps only read information, such as the contents of the folder.</li>
+        </ol>
+        <h2>Step 2: Agree on the Plan</h2>
+        <ol>
+            <li>Answer any questions the AI Implementor asks.</li>
+            <li>Read its list of what it will build. Compare it with the request: the fields, the date check, who approves, and the required comment.</li>
+            <li>If something is missing or wrong, say so. If the plan is right, tell the AI Implementor to go ahead.</li>
+        </ol>
+        <h2>Step 3: Approve the Import</h2>
+        <ol>
+            <li>The build may take several minutes. When the import step appears, click <span class="UIElement">Run in PD Link</span>.</li>
+            <li>Read the change list. Confirm that everything will be created in the <span class="ProcessDirectorObject">AI Tutorial</span> folder, and that the approval task is assigned to <span class="ProcessDirectorObject">HR Team</span>.</li>
+            <li>Click <span class="UIElement">Approve</span>.</li>
+        </ol>
+        <p>
+            <img src="../Resources/Images/AIImplementor/AIImplementorTutorial1.png" title="The change list for the time off request application" alt="The change list for the time off request application" style="width: 680px;height: auto;border: 1px solid #082f4d;" />
+        </p>
+        <h2>Step 4: Test the Application</h2>
+        <ol>
+            <li>In the <span class="ProcessDirectorObject">Content List</span>, open the <span class="ProcessDirectorObject">AI Tutorial</span> folder, and open the new Form.</li>
+            <li>Enter an end date that's before the start date, and submit the Form. The Form should display a validation message.</li>
+            <li>Correct the date and submit the Form.</li>
+            <li>Open your Task List, open the approval task, and reject the request without a comment. Process Director should require one.</li>
+            <li>Submit a second request and approve it. Confirm that both requests appear in the new Knowledge View.</li>
+        </ol>
+        <p>If anything doesn't work as expected, tell the AI Implementor what you did, what you expected, and what happened.</p>
+        <h2>Step 5: Make a Change</h2>
+        <ol>
+            <li>In the same conversation, enter the following request:
+                <p class="CodeBase">When the number of days is more than 5, send the request to the<br />requester's manager after HR approves it.</p>
+            </li>
+            <li>Review the plan, run the steps, and approve the change as before. This time, the change list shows that existing objects will be overwritten.</li>
+            <li>Test one request of three days and one of ten days.</li>
+        </ol>
+        <p class="PDNote">
+            <img src="../Resources/Images/i2.png" title="Note" alt="Note" /> For the manager's task to be assigned, the user who submits the Form must have a manager in Process Director.</p>
+        <h2>Step 6: Review the Ledger</h2>
+        <p>Open the document named <span class="ProcessDirectorObject">Approvia AI Ledger.md</span> in the application's folder. It summarizes the application and has an entry for each import. See <a href="AI Implementor Using.htm#Ledger">The Application Ledger</a>.</p>
+        <p>When you're finished, you can delete the <span class="ProcessDirectorObject">AI Tutorial</span> folder from the <span class="ProcessDirectorObject">Content List</span>.</p>
+    </body>
+</html>

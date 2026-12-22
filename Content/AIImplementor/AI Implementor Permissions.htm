@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" xml:lang="en-us">
+    <head>
+        <link href="../Resources/TableStyles/Simple.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/Stylesheets/MainStyles.css" rel="stylesheet" type="text/css" />
+    </head>
+    <body>
+        <h1>
+            <MadCap:keyword term="AI Implementor;AI Implementor Permissions;PD Link Permissions;Read-Only" />
+            <MadCap:concept term="AI Implementor" />Permissions and Safety</h1>
+        <p class="Important">
+            <img src="../Resources/Images/i.png" title="Important" alt="Important" /> This topic discusses a feature that is in preview and under active development, and is subject to change without notice.</p>
+        <p>PD Link has no permissions of its own. Every step runs in the signed-in user's Process Director session, and can do only what that user is permitted to do. This topic describes the permissions each kind of step needs, and the safeguards that apply to everyone.</p>
+        <h2>Permissions for Each Step</h2>
+        <p>Any signed-in user can open <code>pd-link.aspx</code>, but only members of the user group selected on the setup page can sign in to the chat.</p>
+        <table style="width: 100%;mc-table-style: url('../Resources/TableStyles/Simple.css');" class="TableStyle-Simple" cellspacing="0">
+            <col class="TableStyle-Simple-Column-Column1" />
+            <col class="TableStyle-Simple-Column-Column1" />
+            <thead>
+                <tr class="TableStyle-Simple-Head-Header1">
+                    <th class="TableStyle-Simple-HeadE-Column1-Header1">To do this</th>
+                    <th class="TableStyle-Simple-HeadD-Column1-Header1">The user needs</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">List, search, or export objects</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Read permission on the objects</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">Create, rename, move, or import objects</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">Write permission on the folder or object</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">Delete objects or folders</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">Delete permission on the object</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">Look at how a Form appears</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">Read and Run permission on the Form</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">Look at how a workspace appears</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">To be a member of that workspace</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">Create a user group, or add an existing user to a group or remove one</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2"><span class="ControlName">System User Admin</span> or <span class="ControlName">System Administrator</span></td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">List or read workspaces, or add a group to a workspace or remove one</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1"><span class="ControlName">System Configuration Admin</span> or <span class="ControlName">System Administrator</span></td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">Create or replace a workspace</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2"><span class="ControlName">System Administrator</span></td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyB-Column1-Row1">Read logs</td>
+                    <td class="TableStyle-Simple-BodyA-Column1-Row1"><span class="ControlName">System Troubleshooting Admin</span> or <span class="ControlName">System Administrator</span></td>
+                </tr>
+            </tbody>
+        </table>
+        <p>In versions of Process Director that have the <span class="ControlName">Developer (Content List/Home page)</span> property, the user, or one of the user's groups, must also have that property checked for every step except reading logs. PD Link's messages call this property the "implementor setting". It's available in Process Director v5.52 and higher, and v6.1.200 and higher. See the <a href="../SystemAdministratorGuide/Users.htm">Users topic</a> of the System Administrator's Guide.</p>
+        <h2>What PD Link Never Does</h2>
+        <ul>
+            <li>It doesn't create or edit users.</li>
+            <li>It doesn't change permissions or system settings.</li>
+            <li>It doesn't change the members of the <span class="ProcessDirectorObject">[Power Users]</span> group, or of any group whose members are partition administrators.</li>
+            <li>It doesn't run SQL that a user or the chat supplies.</li>
+            <li>It doesn't run any step while an administrator is impersonating another user. To test as another user, impersonate that user in a different browser or a private window.</li>
+        </ul>
+        <p class="Important">
+            <img src="../Resources/Images/i.png" title="Important" alt="Important" /> The AI Implementor can write Business Rules and Business Values that contain SQL. Process Director runs that SQL later, whenever the rule or value is used. Review it as you would review SQL written by any implementer.</p>
+        <h2><a name="Approvals"></a>Approving Changes</h2>
+        <p>By default, every step waits for you to click <span class="UIElement">Run in PD Link</span>. A step that changes something in Process Director then shows a list of the changes, and waits for you to click <span class="UIElement">Approve</span> or <span class="UIElement">Cancel</span>.</p>
+        <p>
+            <img src="../Resources/Images/AIImplementor/AIImplementorChangeCard.png" title="A change list waiting for approval" alt="A change list waiting for approval" style="width: 680px;height: auto;border: 1px solid #082f4d;" />
+        </p>
+        <p>For an import, the change list shows each object that will be created or overwritten. For each Process Timeline, it also shows who is assigned each task and who receives each notification. Read the list before you approve it. <span class="UIElement">Approve</span> is unavailable for a moment so that you have time to do so.</p>
+        <h3>Shortcuts That Skip Clicks</h3>
+        <p>Some buttons approve more than one step at a time:</p>
+        <table style="width: 100%;mc-table-style: url('../Resources/TableStyles/Simple.css');" class="TableStyle-Simple" cellspacing="0">
+            <col class="TableStyle-Simple-Column-Column1" />
+            <col class="TableStyle-Simple-Column-Column1" />
+            <col class="TableStyle-Simple-Column-Column1" />
+            <thead>
+                <tr class="TableStyle-Simple-Head-Header1">
+                    <th class="TableStyle-Simple-HeadE-Column1-Header1">Button</th>
+                    <th class="TableStyle-Simple-HeadE-Column1-Header1">What it allows</th>
+                    <th class="TableStyle-Simple-HeadD-Column1-Header1">How to stop it</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1"><span class="UIElement">Allow for this chat</span></td>
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">Runs later steps in this chat without a click. Changes still wait for approval.</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1"><span class="UIElement">Stop allowing</span></td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2"><span class="UIElement">Allow all for this session</span></td>
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">Approves later changes automatically, including changes that have warnings.</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2"><span class="UIElement">Stop allowing changes</span>, or reload the page</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyB-Column1-Row1"><span class="UIElement">Approve for this session</span></td>
+                    <td class="TableStyle-Simple-BodyB-Column1-Row1">Approves later changes to Approvia AI agents automatically in this chat.</td>
+                    <td class="TableStyle-Simple-BodyA-Column1-Row1"><span class="UIElement">Stop allowing</span></td>
+                </tr>
+            </tbody>
+        </table>
+        <p>We recommend that you don't use these shortcuts during the preview.</p>
+        <h3>Changes That Always Wait</h3>
+        <p>The following changes always wait for your approval, even when a shortcut is on:</p>
+        <ul>
+            <li>Deleting an object, a folder, or an agent</li>
+            <li>Adding a user to a group or removing one</li>
+            <li>Adding a group to a workspace or removing one</li>
+            <li>Replacing a workspace, or importing one that names groups or users</li>
+            <li>An import that places objects outside your partitions</li>
+            <li>An import that deletes a validation rule from a Form, or removes a Form field that Process Director already has</li>
+        </ul>
+        <h2>Changes That Are Refused</h2>
+        <p>Some changes are refused, even if you approve them:</p>
+        <ul>
+            <li>Any change on a system that isn't marked Development or Test</li>
+            <li>A Form layout that contains server code or script</li>
+            <li>New or changed script in a workspace</li>
+            <li>A package that would overwrite a stored password or key with a blank value</li>
+            <li>Any import, if your installation requires signed PDZ packages</li>
+        </ul>
+        <p>When a change is refused, the chat shows <span class="Code">Refused: PD Link will not make this change</span> and the reason.</p>
+        <h2><a name="ReadOnly"></a>Making PD Link Read-Only</h2>
+        <p>To prevent all changes on a development or test system, but still allow the AI Implementor to read it, add the following line inside the <code>PreSetSystemVars</code> method in <code>custom/vars.cs.ascx</code>:</p>
+        <p class="CodeBase">bp.Vars["PDLINK_WRITES_ALLOWED"] = "false";</p>
+        <p>To allow changes again, remove the line.</p>
+        <p class="Important">
+            <img src="../Resources/Images/i.png" title="Important" alt="Important" /> The vars.cs.ascx file is used by every page in Process Director, so an error in it can stop the entire site. Before you edit the file, save a backup copy somewhere outside the custom folder.</p>
+        <p>This setting doesn't prevent the AI Implementor from looking at Forms and workspaces. Looking at a Form creates a temporary draft instance and runs the Form's creation rules, as previewing it does. PD Link then deletes the draft. To prevent this as well, set the system kind to <span class="Code">Production</span>.</p>
+        <h2>Instructions Hidden in Content</h2>
+        <p>The AI Implementor reads your object definitions, logs, and attached files. As with any AI assistant, text in that content could try to influence what it does. The approval step is your protection. Leave the shortcuts off, and read each change list carefully, especially after you attach a file from outside your organization.</p>
+    </body>
+</html>

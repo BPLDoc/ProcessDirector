@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" xml:lang="en-us">
+    <head>
+        <link href="../Resources/TableStyles/Simple.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/Stylesheets/MainStyles.css" rel="stylesheet" type="text/css" />
+    </head>
+    <body>
+        <h1>
+            <MadCap:keyword term="AI Implementor;Workflow Conversion;Convert Workflow to Process Timeline" />
+            <MadCap:concept term="AI Implementor" />Converting a Workflow to a Process Timeline</h1>
+        <p class="Important">
+            <img src="../Resources/Images/i.png" title="Important" alt="Important" /> This topic discusses a feature that is in preview and under active development, and is subject to change without notice.</p>
+        <p>Older applications may still run on <a href="../ImplementersReference/Workflow.htm">Workflows</a>. The AI Implementor can convert a Workflow to a Process Timeline that does the same thing: the same tasks, people, decisions, and endings. A conversion is a copy, not a redesign. If you want to improve the process, convert it first, then ask for the improvements.</p>
+        <p class="Important">
+            <img src="../Resources/Images/i.png" title="Important" alt="Important" /> Expect a good first draft, not a finished process. Convert on a development or test system, and test every path before you use the new Process Timeline.</p>
+        <h2>Before You Begin</h2>
+        <ol>
+            <li>Back up the application by exporting its folder.</li>
+            <li>Convert Forms that use the legacy Word format. The AI Implementor can't work with them. For each one, open the Form definition's <span class="UIElement">Edit</span> tab, click <span class="UIElement">Convert to an HTML Form</span>, then open the Form in the Online Form Designer and save it. Check the converted Form's text for missing special characters.</li>
+            <li>Find out which of the Workflow's Forms are still used. The AI Implementor can't determine this.</li>
+            <li>Confirm that the users and groups named in the Workflow still exist.</li>
+        </ol>
+        <h2>Converting the Workflow</h2>
+        <ol>
+            <li>In a new conversation, give the location of the application's folder and ask the AI Implementor to convert the Workflow to a Process Timeline.</li>
+            <li>Answer its questions. The AI Implementor asks when it finds something unexpected instead of guessing.</li>
+            <li>Review the list of what it will build, then tell it to continue.</li>
+            <li>Review the change list and click <span class="UIElement">Approve</span>.</li>
+        </ol>
+        <h3>Questions to Expect</h3>
+        <table style="width: 100%;mc-table-style: url('../Resources/TableStyles/Simple.css');" class="TableStyle-Simple" cellspacing="0">
+            <col class="TableStyle-Simple-Column-Column1" />
+            <col class="TableStyle-Simple-Column-Column1" />
+            <thead>
+                <tr class="TableStyle-Simple-Head-Header1">
+                    <th class="TableStyle-Simple-HeadE-Column1-Header1">Question</th>
+                    <th class="TableStyle-Simple-HeadD-Column1-Header1">What to consider</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">Who should have this task?</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">The step has no one assigned, or names a user or group that this system doesn't have.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">Should links to the old Workflow stay on Forms and Business Rules?</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">Keeping them lets older conditions continue to refer to Workflow steps. Removing them leaves nothing that refers to the Workflow.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1">What should each Knowledge View show?</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">A Knowledge View can show items from the new Process Timeline or from the old Workflow. To show both, you may need a second Knowledge View.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row2">Is it safe to change this email template or Business Rule?</td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row2">Other applications may also use it. The AI Implementor sees only the objects that it has read.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyB-Column1-Row1">How should this step work?</td>
+                    <td class="TableStyle-Simple-BodyA-Column1-Row1">Some features have no direct equivalent, such as steps where parallel branches join, steps that set metadata, and Form scripts that read the current Workflow step.</td>
+                </tr>
+            </tbody>
+        </table>
+        <h2>What Changes and What Doesn't</h2>
+        <ul>
+            <li>The old Workflow isn't deleted, and items that are already running continue to run on it.</li>
+            <li>The Form, Business Rules, Knowledge Views, and email templates that refer to the Workflow are changed to refer to the Process Timeline.</li>
+            <li>Text that people wrote isn't changed, even when it contains the word "workflow". This includes email messages, instructions, and button labels.</li>
+            <li>Launch Process Custom Tasks are replaced with the newer Run Process Custom Task.</li>
+        </ul>
+        <h2>Testing and Switching Over</h2>
+        <p class="Important">
+            <img src="../Resources/Images/i.png" title="Important" alt="Important" /> Changing a shared Form, Business Rule, or email template also affects items that are still running on the old Workflow. For example, a field may be hidden or locked for someone who has a task on an old item. Let the running items finish, or check what their users see, before you put the converted application into use.</p>
+        <ol>
+            <li>Submit a new Form for each path through the process, including rejections and items that are sent back. If tasks are assigned from Form fields, starting the Process Timeline by hand isn't a valid test, because those fields are empty.</li>
+            <li>Confirm that each task goes to the correct person and offers the correct decisions.</li>
+            <li>Check notifications and Knowledge Views.</li>
+            <li>When nothing is running on the old Workflow, remove it yourself, along with any objects that only it used.</li>
+        </ol>
+    </body>
+</html>

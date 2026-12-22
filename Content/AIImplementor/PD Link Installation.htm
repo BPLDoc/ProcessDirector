@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" xml:lang="en-us">
+    <head>
+        <link href="../Resources/TableStyles/Simple.css" rel="stylesheet" MadCap:stylesheetType="table" />
+        <link href="../Resources/Stylesheets/MainStyles.css" rel="stylesheet" type="text/css" />
+    </head>
+    <body>
+        <h1>
+            <MadCap:keyword term="PD Link;PD Link Installation;Install PD Link;Content-Security-Policy" />
+            <MadCap:concept term="AI Implementor" />Installing PD Link</h1>
+        <p class="Important">
+            <img src="../Resources/Images/i.png" title="Important" alt="Important" /> This topic discusses a feature that is in preview and under active development, and is subject to change without notice.</p>
+        <p>This topic describes how to prepare for PD Link and install its two pages on the Process Director server. When the pages are in place, connect them to Approvia AI on the <a href="PD Link Setup.htm">PD Link Setup Page</a>.</p>
+        <p class="Important">
+            <img src="../Resources/Images/i.png" title="Important" alt="Important" /> BP&#160;Logix works with every customer to set up PD Link. Please don't attempt the setup without our assistance. For Cloud customers, BP&#160;Logix will perform most of the configuration. For on-premise customers, BP&#160;Logix will help you complete it. The setup is documented primarily for on-premise customers, and to give all customers an understanding of how PD Link is configured.</p>
+        <p>BP&#160;Logix holds a one-on-one setup session with each customer. Before that session, all customers need to choose the system, the user group, and the permissions described below. On-premise customers should complete all of the items in Before You Begin.</p>
+        <h2>Before You Begin</h2>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Choose a development or test system</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Choose a development or test installation of a <a href="AI Implementor Overview.htm#Versions">supported version</a>, and back up anything that you plan to change. The installation must use HTTPS, and users must open it at its <code>https://</code> address. The chat won't start from an <code>http://</code> address.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Request a tenant name</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Send BP&#160;Logix the full host name of the installation, such as <code>pd.example.com</code>. BP&#160;Logix assigns a tenant name to that installation and sends it to you. A tenant name starts with <code>pdt-</code>, and contains only lowercase letters, digits, and hyphens. Each Process Director installation has its own tenant name.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Open the network connections</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>All connections are outbound, and use HTTPS on port 443.</p>
+                <table style="width: 100%;mc-table-style: url('../Resources/TableStyles/Simple.css');" class="TableStyle-Simple" cellspacing="0">
+                    <col class="TableStyle-Simple-Column-Column1" />
+                    <col class="TableStyle-Simple-Column-Column1" />
+                    <col class="TableStyle-Simple-Column-Column1" />
+                    <thead>
+                        <tr class="TableStyle-Simple-Head-Header1">
+                            <th class="TableStyle-Simple-HeadE-Column1-Header1">From</th>
+                            <th class="TableStyle-Simple-HeadE-Column1-Header1">To</th>
+                            <th class="TableStyle-Simple-HeadD-Column1-Header1">Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="TableStyle-Simple-Body-Row1">
+                            <td class="TableStyle-Simple-BodyE-Column1-Row1">Users' browsers</td>
+                            <td class="TableStyle-Simple-BodyE-Column1-Row1"><code>https://*.approvia.ai</code></td>
+                            <td class="TableStyle-Simple-BodyD-Column1-Row1">The chat. Required.</td>
+                        </tr>
+                        <tr class="TableStyle-Simple-Body-Row2">
+                            <td class="TableStyle-Simple-BodyB-Column1-Row2">The Process Director server</td>
+                            <td class="TableStyle-Simple-BodyB-Column1-Row2"><code>https://api-staging.approvia.ai</code></td>
+                            <td class="TableStyle-Simple-BodyA-Column1-Row2">The connection test, updates, and data deletion on the setup page. Recommended. Without it, the chat still works, but those buttons don't.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>During the preview, the chat uses <code>https://app-staging.approvia.ai</code> and <code>https://api-staging.approvia.ai</code>. These addresses are expected to change later, so we recommend that you allow <code>https://*.approvia.ai</code> for browsers.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Check the server's clock and TLS settings</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>The server's clock must be correct to within one minute, or Approvia AI refuses the sign-in. Connections to Approvia AI require TLS 1.2 or higher. On Process Director v5.x, confirm that .NET on the server is configured to use TLS 1.2.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Create a user group and assign permissions</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>Create or choose one Process Director user group for the people who will use the AI Implementor, and add them to it. Give them the permissions they need in the folders where they'll work. See <a href="AI Implementor Permissions.htm">Permissions and Safety</a>.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <MadCap:dropDown>
+            <MadCap:dropDownHead>
+                <MadCap:dropDownHotspot>Arrange for the right people</MadCap:dropDownHotspot>
+            </MadCap:dropDownHead>
+            <MadCap:dropDownBody>
+                <p>You need a Process Director system administrator to complete the setup page, and someone who can administer IIS on the Process Director server.</p>
+            </MadCap:dropDownBody>
+        </MadCap:dropDown>
+        <h2>Installing the Pages</h2>
+        <p>BP&#160;Logix provides the two PD Link pages.</p>
+        <ol>
+            <li>Copy <code>pd-link.aspx</code> and <code>pd-link-setup.aspx</code> to the <code>custom</code> folder of the Process Director website.</li>
+            <li>Confirm that IIS can read both files. If a page returns a 401 error when you open it, grant Read access to the file. For example, run the following PowerShell commands on the server as an administrator, once for each file:
+                <p class="CodeBase">$f = "&lt;site&gt;\custom\pd-link.aspx"<br />$acl = Get-Acl $f<br />$acl.AddAccessRule((New-Object System.Security.AccessControl.FileSystemAccessRule("Everyone","Read","Allow")))<br />Set-Acl $f $acl</p>
+            </li>
+            <li>Confirm that the site's application pool can write to the <code>App_Data</code> folder. Process Director already needs this access, so there's normally nothing to change. PD Link keeps its settings in <code>App_Data/pd-link</code>.</li>
+            <li>If your site sends a Content-Security-Policy header, update it as described in <a href="#CSP">the next section</a>.</li>
+            <li>Sign in to Process Director, and open <code>https://&lt;your site&gt;/custom/pd-link.aspx</code>. The first time, Process Director compiles the page, which can take a minute or more. The page then reports that PD Link isn't set up yet, which is expected.</li>
+            <li>Open <code>https://&lt;your site&gt;/custom/pd-link-setup.aspx</code> as a system administrator, and continue with the <a href="PD Link Setup.htm">PD Link Setup Page</a>.</li>
+        </ol>
+        <h2><a name="CSP"></a>Content-Security-Policy Header</h2>
+        <p>Many Process Director sites send a Content-Security-Policy header, which tells the browser what a page is allowed to load. It's usually set in IIS Manager, in the site's <span class="UIElement">HTTP Response Headers</span>. If your site sends this header, it must allow the following items, or the browser blocks PD Link.</p>
+        <table style="width: 100%;mc-table-style: url('../Resources/TableStyles/Simple.css');" class="TableStyle-Simple" cellspacing="0">
+            <col class="TableStyle-Simple-Column-Column1" />
+            <col class="TableStyle-Simple-Column-Column1" />
+            <thead>
+                <tr class="TableStyle-Simple-Head-Header1">
+                    <th class="TableStyle-Simple-HeadE-Column1-Header1">Directive</th>
+                    <th class="TableStyle-Simple-HeadD-Column1-Header1">What to allow</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="TableStyle-Simple-Body-Row1">
+                    <td class="TableStyle-Simple-BodyE-Column1-Row1"><code>frame-src</code></td>
+                    <td class="TableStyle-Simple-BodyD-Column1-Row1">The chat's address: either <code>https://*.approvia.ai</code>, or the exact address you save on the setup page. The exact address allows less, but must be updated if the address changes.</td>
+                </tr>
+                <tr class="TableStyle-Simple-Body-Row2">
+                    <td class="TableStyle-Simple-BodyB-Column1-Row2"><code>script-src</code> and <code>style-src</code></td>
+                    <td class="TableStyle-Simple-BodyA-Column1-Row2"><code>'unsafe-inline'</code>, with no nonce, hash, or <code>'strict-dynamic'</code> in the same directive. If the header has neither directive, this applies to <code>default-src</code>.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>You don't need to add Approvia AI to <code>connect-src</code>.</p>
+        <p class="Important">
+            <img src="../Resources/Images/i.png" title="Important" alt="Important" /> If your header has no frame-src directive, the browser uses child-src, or else default-src, for frames. When you add frame-src, first copy the sources from that directive into it, then add the chat's address. Otherwise, other frames in Process Director stop working.</p>
+        <p>For example, a header that contains <code>default-src 'self' https://*.example.com</code> and has no <code>frame-src</code> or <code>child-src</code> needs the following directive added:</p>
+        <p class="CodeBase">frame-src 'self' https://*.example.com https://*.approvia.ai</p>
+        <p>After you change the header, recycle the site's application pool.</p>
+    </body>
+</html>
